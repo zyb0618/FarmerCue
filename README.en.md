@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.4** · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.5** · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ![A woman in a red jacket chasing a bus in the rain](assets/rain.webp)
 
@@ -33,6 +33,12 @@ Once the dramatic choice is clear, the director asks which video model you use, 
 
 For a difficult shot, ask what the audience would miss if it were removed. Compare two camera positions and agree on a visible success condition. With one render left, save it for the final. If a test is affordable, isolate just the risky action.
 
+### Check every draft
+
+Trace each decision back to what the character could know at that moment. Then walk the route and check the view from each camera position. An overhead shot can show the audience a lost glove while the child behind a solid bench still cannot see it. [See the sightlines and the four revised shots](docs/logic.md).
+
+Repeat both checks after a rewrite, a tighter word limit or a change of camera. Recheck the affected shots against the original constraints. Storyboards and reviews include brief findings. Prompt-only replies keep them out of the text. A script check cannot establish what happened in unseen footage.
+
 ### Continue in a new chat
 
 Ask for a handoff card and bring it, the relevant assets and ShotSpeak.md to the new chat. For larger projects, copy the [five blank templates](templates) into a private folder. They cover the creative brief, visual bible, director’s decisions, continuity and test results. The chat edition also works without these files. It does not automatically remember other conversations.
@@ -59,6 +65,6 @@ The director works on its own. Loading other skills depends on the host. The sin
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [twenty-four practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [thirty practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.4 · AI-generated cover illustration
+Yibo · ShotSpeak 0.5 · AI-generated cover illustration

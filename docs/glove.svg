@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="930" viewBox="0 0 860 930" role="img" aria-labelledby="title desc">
+ <title id="title">落下的红手套 · 视线与行动路线</title>
+ <desc id="desc">上半图从椅侧看。小满蹲着时目光被木板挡住，站起来后能看见座面上的手套。下半图从上方看，她绕到长椅右端前方，拾起手套再向右走到妈妈身前。重复标记代表同一人不同时刻。</desc>
+ <defs>
+  <style>
+   text{font:25px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#183238}
+   .head{font:bold 40px "Songti SC","Noto Serif CJK SC",serif}
+   .section{font-size:28px;font-weight:bold}.num{font-size:22px;fill:#fff;text-anchor:middle;font-weight:bold}
+   .label{font-size:23px}.blue{fill:#175e63}.red{fill:#b43c23}
+   .look{fill:none;stroke:#175e63;stroke-width:3.5;stroke-dasharray:8 6}
+   .move{fill:none;stroke:#b43c23;stroke-width:5;stroke-linecap:round;marker-end:url(#tip)}
+   .bench{fill:#d6bf9b;stroke:#755c42;stroke-width:2}
+  </style>
+  <marker id="tip" orient="auto" refX="8" refY="4" markerWidth="9" markerHeight="8"><path d="M0 0 9 4 0 8Z" fill="#b43c23"/></marker>
+  <g id="side">
+   <path d="M12 196H370" stroke="#b3a898" stroke-width="2"/>
+   <path class="bench" d="M133 79h14v52h189v14h-15v51h-12v-51H149v51h-16Z"/>
+   <path d="M267 130q-10-5-6-13l-8-7q-4-5 1-7l10 4q0-20 8-20h9q8 1 8 12v20l-5 11Z" fill="#b43c23" transform="translate(0 32.5) scale(1 .75)"/>
+  </g>
+  <g id="eye" stroke="#175e63" stroke-width="3" fill="#fff"><path d="M-21 0Q0-23 21 0Q0 23-21 0Z"/><circle r="6" fill="#175e63"/></g>
+ </defs>
+ <rect width="860" height="930" rx="24" fill="#f7f3e9"/>
+ <text x="40" y="62" class="head">先看得见，再走得到</text>
+ <text x="818" y="60" text-anchor="end" class="label blue">落下的红手套　/　15 秒</text>
+ <path d="M40 88H820" stroke="#bdb5a8" stroke-width="2"/>
+ <text x="40" y="135" class="section">01　蹲姿 · 视线被挡</text>
+ <text x="450" y="135" class="section">02　起身 · 发现手套</text>
+ <path d="M430 116V396" stroke="#d9d1c3" stroke-width="2"/>
+ <g transform="translate(42 161)">
+  <use href="#side"/>
+  <use href="#eye" x="62" y="117"/>
+  <path d="M84 117H131" class="look"/>
+  <path d="M118 104l25 25m0-25-25 25" fill="none" stroke="#b43c23" stroke-width="5"/>
+  <text x="121" y="60" class="label">实心椅背</text>
+  <text x="180" y="236" text-anchor="middle" class="label">即使抬眼，也看不到座面</text>
+ </g>
+ <g transform="translate(452 161)">
+  <use href="#side"/>
+  <use href="#eye" x="62" y="19"/>
+  <path d="M84 29L260 111" class="look"/>
+  <text x="188" y="236" text-anchor="middle" class="label">站直后，目光越过椅背</text>
+ </g>
+ <path d="M40 426H820" stroke="#bdb5a8" stroke-width="2"/>
+ <text x="40" y="477" class="section">03–04　从上方看 · 绕行与交接</text>
+ <text x="815" y="477" text-anchor="end" class="label">同一人，三个时刻</text>
+ <path d="M60 820V529H803V647M803 748V820H60" stroke="#d0c5b3" stroke-width="3" fill="none"/>
+ <rect x="112" y="606" width="302" height="80" rx="5" class="bench"/>
+ <rect x="111" y="592" width="304" height="16" rx="3" fill="#816447"/>
+ <text x="142" y="653">长椅</text>
+ <circle cx="368" cy="648" r="16" fill="#b43c23"/>
+ <text x="332" y="656" class="red label" text-anchor="end">手套</text>
+ <path d="M397 561H436Q482 561 482 607V690Q482 730 431 730H402" class="move"/>
+ <circle cx="368" cy="561" r="24" fill="#175e63"/><text class="num" x="368" y="569">02</text>
+ <text x="190" y="569" class="label">小满在椅后</text>
+ <path d="M368 701V667" class="look"/>
+ <circle cx="368" cy="730" r="24" fill="#175e63"/><text class="num" x="368" y="738">03</text>
+ <text x="96" y="740" class="label">绕到前面，右手拾起</text>
+ <path d="M399 765Q538 781 601 720" class="move"/>
+ <circle cx="627" cy="697" r="24" fill="#175e63"/><text class="num" x="627" y="705">04</text>
+ <circle cx="733" cy="697" r="24" fill="#183238"/>
+ <text x="676" y="615" text-anchor="middle">先接稳，再松手</text>
+ <text x="627" y="657" text-anchor="middle" class="label">小满</text>
+ <text x="733" y="657" text-anchor="middle" class="label">妈妈</text>
+ <path d="M651 697H709" class="look"/>
+ <text x="806" y="709" text-anchor="middle" class="label">出口</text>
+ <path d="M615 806V768m-8 10 8-10 8 10" fill="none" stroke="#183238" stroke-width="4"/>
+ <text x="639" y="800" class="label">通道侧机位</text>
+ <path d="M60 872H126" class="move"/><text x="150" y="880" class="label">小满的路线</text>
+ <path d="M340 872H409" class="look"/><text x="432" y="880" class="label">视线</text>
+ <text x="817" y="880" class="label" text-anchor="end">位置示意，非实测比例</text>
+</svg>
