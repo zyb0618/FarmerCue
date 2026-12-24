@@ -78,9 +78,23 @@ class InstallTests(unittest.TestCase):
                 self.assertIn("故事逻辑与空间逻辑", body)
                 self.assertEqual(body.count("## 交稿前 · 正向改写"), 1)
                 self.assertEqual(body.count("## 短视频传播与作者试评"), 1)
-                self.assertIn(body, manual)
+                for paragraph in body.strip().split("\n\n"):
+                    self.assertIn(paragraph, manual, src.name)
                 self.assertNotIn(previous, text.encode())
         self.assertEqual(list(self.skills.rglob("LESSONS.md")), [])
+
+    def test_single_file_is_current_and_consolidates_shared_guidance(self):
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "build_handbook.py"), "--check"],
+            cwd=self.project, timeout=30, check=True,
+        )
+        manual = (ROOT / "ShotSpeak.md").read_text(encoding="utf-8")
+        roles = [line.split("　·　")[-1] for line in manual.splitlines()
+                 if line.startswith("# ") and "　·　shotspeak" in line]
+        self.assertCountEqual(roles, [src.name for src in SKILLS])
+        for label in ("**先看成片总长。**", "**片段怎么接。**", "**先选画面，再排时间。**"):
+            self.assertEqual(manual.count(label), 1)
+        self.assertNotRegex(manual, r"(?m)^## .+\n\n#")
 
     def test_shorts_rubric_is_identical_and_counted_once(self):
         self.install()
@@ -98,7 +112,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(sum(weights), 100)
         self.assertEqual(sum(weights[2:5]), 40)
         self.assertEqual(sum(weights[:5]), 85)
-        self.assertEqual((ROOT / "ShotSpeak.md").read_text(encoding="utf-8").count(guide), 2)
+        self.assertEqual((ROOT / "ShotSpeak.md").read_text(encoding="utf-8").count(guide), 1)
 
     def test_form_follows_finished_runtime_across_roles(self):
         self.install()

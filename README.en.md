@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.10** · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.11** · [Directing lessons from three shorts](docs/directing.md) · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
 
@@ -100,6 +100,6 @@ For a scored review, request the [short-film rubric](docs/audience.md). It gives
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [fifty-six practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [sixty practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.10 · AI-generated cover illustration
+Yibo · ShotSpeak 0.11 · AI-generated cover illustration

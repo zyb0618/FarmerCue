@@ -10,7 +10,7 @@
 
 </div>
 
-**v0.10**　[短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
+**v0.11**　[木兰、郭靖与登科的编导取舍](docs/directing.md) · [短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
 
 ### 一条链接交给 AI
 
@@ -120,6 +120,12 @@ $shotspeak-review 这段尾帧突然暗了，只改光线，动作和构图都�
 | [连续性与接戏](skills/shotspeak-continuity/SKILL.md) | “上一段球已经传过去了，怎么接？” | SVG 调度图、视线、道具和接续动作 |
 | [审片与返工](skills/shotspeak-review/SKILL.md) | “只修结尾，保留其他优点。” | 自审、试拍方案、局部替换稿和验收方法 |
 
+## 哪一拍值得多给五秒
+
+> “30 秒拍放暑假。铃声一响就放他们跑，最想看的是两个好朋友在岔路口分开那几秒。直接交稿。”
+
+看见名字上榜，悬念就解开了。可《登科》把剩下的 16 秒都给了少年尽兴的样子。换到校园，脚步越快，岔路口的迟疑就越明显。[三部片怎样分配时间、表现人物和收尾](docs/directing.md) 里有同题试写和一次空间失误的修法。
+
 ## 你出稿，我打分
 
 > 给我两份 45 秒的短片稿，主题是「涨潮前」。我先看作品，自己打分。
@@ -218,8 +224,8 @@ $shotspeak-review 这段尾帧突然暗了，只改光线，动作和构图都�
 - **[15 秒《雨停之前》](docs/handbook.md)**　同一句追车故事，两种演法。拆开五个镜头，给出首帧、尾帧、完整提示词和三次水声的设计。
 - **[45 秒《最后一球》](docs/field-notes.md#试拍最后一球)**　分三段拍完一场姐弟对戏。两句一模一样的“最后一球”，意思为什么变了？
 - **[四次返工](docs/field-notes.md)**　飞鸟匀速漂移、踢球变成轻功、门窗换位、片尾骤暗。
-- **[五十六道测试题](docs/checks.md)**　拿自己的模型试，先检查有没有改掉作者的意思。
+- **[六十道测试题](docs/checks.md)**　拿自己的模型试，先检查有没有改掉作者的意思。
 
 ---
 
-**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.10　/　封面为 AI 生成的故事示意图。
+**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.11　/　封面为 AI 生成的故事示意图。
