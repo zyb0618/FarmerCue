@@ -4,6 +4,10 @@
 
 镜译把我们在国风动画、风光片、动作短片和多段叙事中的返工记录，整理成可重复执行的导演判断。比如飞鸟僵硬、演员换镜后站错位置、首尾帧把动作钉死，都可以先查一个具体条件。下面是整理过程中参考的方法。案例和技能正文为本项目重新编写，未打包第三方技能源码。
 
+## 把返工意见变成画面
+
+[四份 GitHub 资料与两份平台指南](positive.md)分别展示正向改写、判断清晰范围、去除重复标签和局部调整。可沿链接查到对应文件和检索词。
+
 ## 从创作访谈到模型适配
 
 [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) 的实现转交给 [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)。镜译保留了决策依赖、分轮提问、推荐答案和主动查证。普通模式一次只提最关键的一问，深度模式适合从头做原创故事。

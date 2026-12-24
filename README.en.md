@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.6** · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.7** · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
 
@@ -86,10 +86,14 @@ The installer skips matching copies and stops before writing on a conflict. The 
 
 The director works on its own. Loading other skills depends on the host. The single-file edition contains every method. No API keys, code execution or dedicated model are required by these files.
 
+## Revising a shot
+
+“Ease off the sail a little. Keep the boat fast.” Write the change where it belongs. “The sail holds a shallow curve, its edge fluttering. The camera races alongside the boat at water level as ripples streak past.” Combine repeated notes within each prompt. Preserve verbatim dialogue and the details needed to generate each clip independently. [See worked examples and sources](docs/positive.md).
+
 ## What sets it apart
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [thirty-six practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [forty-two practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.6 · AI-generated cover illustration
+Yibo · ShotSpeak 0.7 · AI-generated cover illustration
