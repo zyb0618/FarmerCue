@@ -47,6 +47,6 @@ The director works on its own. Loading other skills depends on the host. The sin
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), or [twelve practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [eighteen practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.2 · AI-generated cover illustration
+Yibo · ShotSpeak 0.3 · AI-generated cover illustration
