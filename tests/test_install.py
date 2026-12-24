@@ -84,7 +84,7 @@ class InstallTests(unittest.TestCase):
 
     def test_shorts_rubric_is_identical_and_counted_once(self):
         self.install()
-        heading = "### 45 秒选片评分 v0.9"
+        heading = "### 45 秒选片评分 v0.10"
         def rubric(path):
             text = path.read_text(encoding="utf-8")
             self.assertEqual(text.count(heading), 1)
@@ -99,6 +99,21 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(sum(weights[2:5]), 40)
         self.assertEqual(sum(weights[:5]), 85)
         self.assertEqual((ROOT / "ShotSpeak.md").read_text(encoding="utf-8").count(guide), 2)
+
+    def test_form_follows_finished_runtime_across_roles(self):
+        self.install()
+        rules = []
+        for name in ("shotspeak", "shotspeak-story", "shotspeak-review"):
+            text = (self.skills / name / "SKILL.md").read_text(encoding="utf-8")
+            block = text.split("**先看成片总长。**", 1)[1].split("\n\n", 2)
+            self.assertIn("不足 3 分钟", block[0])
+            self.assertIn("3 分钟及以上才考虑完整故事", block[0])
+            self.assertIn("成片总长", block[0])
+            self.assertIn("段间留白", block[0])
+            self.assertIn("跨时空", block[1])
+            rules.append(block[:2])
+        self.assertEqual(rules[0], rules[1])
+        self.assertEqual(rules[0], rules[2])
 
     def test_check_does_not_create_missing_directories(self):
         self.install("--check", success=False)

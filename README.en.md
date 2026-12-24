@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.9** · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.10** · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
 
@@ -88,7 +88,7 @@ The director works on its own. Loading other skills depends on the host. The sin
 
 ## Let the creator judge
 
-For standalone 45-second originals, ShotSpeak considers short-form distribution by default. A specific brief, art direction or format takes priority. Try fitting the story into 15 seconds and see what the extra time earns. When you ask to judge the work, you get unlabeled alternatives with neutral IDs. Keep your verdict separate from observed audience behavior. [See the example and nine research projects](docs/audience.md).
+For standalone 45-second originals, ShotSpeak considers short-form distribution by default. A specific brief, art direction or format takes priority. For originals under three minutes, choose vivid moments and let viewers imagine the gaps. At three minutes or longer, consider a complete story if it suits the brief. Use the runtime of the finished piece even when generating it in short parts. When you ask to judge the work, you get unlabeled alternatives with neutral IDs. Keep your verdict separate from observed audience behavior. [See the example and nine research projects](docs/audience.md).
 
 For a scored review, request the [short-film rubric](docs/audience.md). It gives visual tension 25 points, aesthetic distinctiveness 20, potential to stop, replay and share 40, pacing and duration 10, and emotional payoff 5. Production risk is a separate note. Ask for a blind read to keep AI scores and rankings apart from your own ballot.
 
@@ -100,6 +100,6 @@ For a scored review, request the [short-film rubric](docs/audience.md). It gives
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [fifty-two practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [fifty-six practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.9 · AI-generated cover illustration
+Yibo · ShotSpeak 0.10 · AI-generated cover illustration
