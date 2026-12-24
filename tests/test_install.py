@@ -77,6 +77,7 @@ class InstallTests(unittest.TestCase):
                 self.assertIn("Harness² v1.1", body)
                 self.assertIn("故事逻辑与空间逻辑", body)
                 self.assertEqual(body.count("## 交稿前 · 正向改写"), 1)
+                self.assertEqual(body.count("## 短视频传播与作者试评"), 1)
                 self.assertIn(body, manual)
                 self.assertNotIn(previous, text.encode())
         self.assertEqual(list(self.skills.rglob("LESSONS.md")), [])
