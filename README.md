@@ -6,11 +6,21 @@
 
 中文 AI 短片导演技能包　·　1 位总导演　/　8 项专项技能　/　纯文本
 
-[直接给 AI 的单文件版](ShotSpeak.md)　 ·　 [如何使用](#如何使用)　 ·　 [实战案例](#实战案例)　 ·　 [English](README.en.md)
+[让 AI 自动安装](INSTALL.md)　 ·　 [单文件版](ShotSpeak.md)　 ·　 [如何使用](#如何使用)　 ·　 [实战案例](#实战案例)　 ·　 [English](README.en.md)
 
 </div>
 
 **v0.5**　[故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
+
+### 一条链接交给 AI
+
+把下面这行发给正在项目里工作的 AI。它会按当前工具选择目录，安装九项技能，再核对文件。普通聊天可以走同一入口，读取手册后在本次对话里使用。
+
+~~~text
+请在当前项目安装并验证镜译 https://raw.githubusercontent.com/zyb0618/FarmerCue/main/INSTALL.md
+~~~
+
+[打开安装入口](INSTALL.md) · [查看安装程序](install.py) · [普通对话直接使用](ShotSpeak.md)
 
 ![雨天的公交站，穿红外套的女孩追着一辆正在驶远的公交车](assets/rain.webp)
 
@@ -64,31 +74,21 @@
 
 > 普通聊天把文件作为本次对话的创作说明。支持 Agent Skills 的工具还能按名称发现和使用各项技能。镜译交付文字方案，实际出片需要另用视频工具。基础写作无需联网。核对最新模型、查公开提示词需要宿主支持访问资料。SVG 可作为图纸文件或源码交付。
 
-### 方式二　把技能放进项目
+### 方式二　安装到项目
 
-在支持本地技能的 Codex 项目中，把 [skills](skills) 下需要的文件夹复制到项目的 `.agents/skills/` 下。保留各文件夹和内部的 `SKILL.md`。只装一个也能用。下方命令会跳过已存在的技能。升级旧版时先保留本地修改，再用新版同名目录更新。项目档案单独放在自己的工作目录。
+用页首的安装链接即可。项目目录支持 Codex、Claude Code、Cursor、Antigravity 和 OpenCode。安装程序会保留相同版本，遇到冲突会指出路径并停止。检查结果中的 9/9 指文件齐全。宿主是否已加载要看它的技能列表。若只需要某一项，也可以把 [skills](skills) 中对应文件夹复制到[当前工具的技能目录](INSTALL.md)。
 
 <details>
-<summary>用命令行安装全部九项（macOS / Linux，项目根目录执行）</summary>
+<summary>自己执行安装或检查</summary>
+
+在目标项目根目录执行。以下以 Codex 为例，把路径换成已下载的镜译源码。其他工具的参数见[安装入口](INSTALL.md)。
 
 ~~~sh
-(
-  set -e
-  src=$(mktemp -d)
-  git clone --depth 1 https://github.com/zyb0618/FarmerCue.git "$src/ShotSpeak"
-  mkdir -p .agents/skills
-  for dir in "$src"/ShotSpeak/skills/shotspeak*; do
-    target=".agents/skills/$(basename "$dir")"
-    if [ -e "$target" ]; then
-      printf '已存在，跳过 %s\n' "$target"
-    else
-      cp -R "$dir" .agents/skills/
-    fi
-  done
-)
+python3 "/path/to/FarmerCue/install.py" --agent codex
+python3 "/path/to/FarmerCue/install.py" --agent codex --check
 ~~~
 
-重新打开项目，查看技能列表。若只有普通文件读取能力，直接指定“请读取 skills/shotspeak/SKILL.md 完成以下需求”。其他宿主按各自的技能目录约定放置。
+使用 Python 3.9 或更高版本。第二条命令只读。安装脚本不联网，不改全局目录。卸载时仅移除本次新增且自己不再需要的技能目录。
 
 </details>
 

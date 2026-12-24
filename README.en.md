@@ -6,6 +6,14 @@
 
 **v0.5** · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
+### Send one link to your AI
+
+~~~text
+Install and verify ShotSpeak in this project using https://raw.githubusercontent.com/zyb0618/FarmerCue/main/INSTALL.md
+~~~
+
+A project agent with file access can install all nine skills and check their contents. A chat assistant can use the manual in the current conversation. [Installation instructions](INSTALL.md) · [Installer source](install.py)
+
 ![A woman in a red jacket chasing a bus in the rain](assets/rain.webp)
 
 > She runs for the bus. It pulls away. She smiles.
@@ -45,7 +53,14 @@ Ask for a handoff card and bring it, the relevant assets and ShotSpeak.md to the
 
 ## Install in a project
 
-In a Codex project, copy the desired folders from [skills](skills) into the project's `.agents/skills/` directory, keeping the folder names. Check for existing versions first. Reopen the project and select a skill by name. For other hosts, follow their local discovery instructions. An ordinary chat can use the single-file version without installation.
+The [installer](install.py) uses Python 3.9+ and a local copy of this repository. From the target project, run the following commands. Choose the host ID from the [directory table](INSTALL.md). Supported IDs include codex, claude-code, antigravity, cursor and opencode.
+
+~~~sh
+python3 "/path/to/FarmerCue/install.py" --agent codex
+python3 "/path/to/FarmerCue/install.py" --agent codex --check
+~~~
+
+The installer skips matching copies and stops before writing on a conflict. The second command checks files without writing. Check the host’s skill list separately and reopen the project if needed.
 
 | Skill | Use it for |
 | --- | --- |

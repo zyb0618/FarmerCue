@@ -1,0 +1,106 @@
+"""Exercise install.py from outside the checkout, using only temporary projects."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = sorted(path.parent for path in (ROOT / "skills").glob("shotspeak*/SKILL.md"))
+FILES = ("SKILL.md", "agents/openai.yaml")
+
+
+class InstallTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.project = Path(temp.name) / "镜译 测试项目"
+        self.project.mkdir()
+        self.skills = self.project / ".agents" / "skills"
+
+    def install(self, *args, agent="codex", success=True):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "install.py"), "--agent", agent, *args],
+            cwd=self.project, capture_output=True, timeout=30,
+        )
+        self.assertEqual(result.returncode == 0, success, result)
+
+    def test_project_path_and_host_layouts(self):
+        self.assertEqual(len(SKILLS), 9)
+        for agent, folder in (
+            ("codex", ".agents"), ("antigravity", ".agents"),
+            ("claude-code", ".claude"), ("cursor", ".cursor"), ("opencode", ".opencode"),
+        ):
+            with self.subTest(agent=agent):
+                target = self.project / agent
+                target.mkdir()
+                self.install("--project", str(target), agent=agent)
+                dest = target / folder / "skills"
+                self.assertEqual(set(dest.iterdir()), {dest / src.name for src in SKILLS})
+                for src in SKILLS:
+                    for name in FILES:
+                        copy = dest / src.name / name
+                        self.assertEqual(copy.read_bytes(), (src / name).read_bytes())
+                        self.assertFalse(copy.samefile(src / name))
+        self.assertFalse(self.skills.exists())
+
+    def test_cwd_install_skips_matching_files_and_preserves_other_skills(self):
+        other = self.skills / "unrelated" / "SKILL.md"
+        other.parent.mkdir(parents=True)
+        other.write_bytes(b"keep me")
+        self.install()
+        sample = self.skills / SKILLS[0].name / "SKILL.md"
+        self.assertFalse(sample.samefile(SKILLS[0] / "SKILL.md"))
+        os.utime(sample, (946684800, 946684800))
+        before = sample.stat().st_mtime_ns
+        self.install()
+        self.install("--check")
+        self.assertEqual(sample.stat().st_mtime_ns, before)
+        self.assertEqual(other.read_bytes(), b"keep me")
+
+    def test_check_does_not_create_missing_directories(self):
+        self.install("--check", success=False)
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_check_does_not_repair_missing_metadata(self):
+        self.install()
+        metadata = self.skills / SKILLS[-1].name / "agents/openai.yaml"
+        metadata.unlink()
+        self.install("--check", success=False)
+        self.assertFalse(metadata.exists())
+
+    def test_conflict_blocks_all_writes(self):
+        src = SKILLS[-1]
+        dest = self.skills / src.name
+        for name in FILES:
+            with self.subTest(file=name):
+                shutil.copytree(src, dest)
+                (dest / name).write_bytes(b"local edits")
+                for args in (("--check",), ()):
+                    self.install(*args, success=False)
+                    self.assertEqual(list(self.skills.iterdir()), [dest])
+                    self.assertEqual((dest / name).read_bytes(), b"local edits")
+                shutil.rmtree(dest)
+
+    def test_symlinked_parent_cannot_redirect_install(self):
+        outside = self.project.parent / "outside"
+        outside.mkdir()
+        for link in (self.skills.parent, self.skills):
+            with self.subTest(link=link):
+                link.parent.mkdir(exist_ok=True)
+                try:
+                    link.symlink_to(outside, target_is_directory=True)
+                except (OSError, NotImplementedError) as error:
+                    self.skipTest(f"Directory symlinks unavailable: {error}")
+                self.install(success=False)
+                self.assertTrue(link.is_symlink())
+                self.assertEqual(list(outside.iterdir()), [])
+                link.unlink()
+
+
+if __name__ == "__main__":
+    unittest.main()
