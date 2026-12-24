@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="808" viewBox="0 0 840 808" role="img" aria-labelledby="title desc">
+  <title id="title">雨中公交站 · 五镜节奏与三次水响</title>
+  <desc id="desc">导演对各镜的预判，按 1 到 5 级衡量相对强度。每镜三秒，追车压力依次为 4、5、3、2、1，运动强度依次为 4、4、2、1、2。第二镜白鞋重踩，第三镜黄靴模仿，第五镜白鞋轻点。</desc>
+  <defs>
+    <style>
+      text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:25px;fill:#182d33}
+      .title{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:40px;font-weight:bold}
+      .small{font-size:23px}.bold{font-weight:bold}.red{fill:#b73d22}.teal{fill:#185c61}
+      .num{font-family:Arial,sans-serif;font-weight:bold;font-size:27px}
+    </style>
+    <circle id="r" r="10" fill="#fffefa" stroke="#b73d22" stroke-width="5"/>
+    <path id="g" d="M0-12 12 0 0 12-12 0Z" fill="#185c61" stroke="#fffefa" stroke-width="2"/>
+  </defs>
+  <rect width="840" height="808" rx="16" fill="#f6f4ef"/>
+  <path stroke="#b73d22" stroke-width="6" d="M36 34V74"/>
+  <text class="title" x="58" y="69">五镜节奏 · 三次水响</text>
+  <text class="small teal" x="806" y="65" text-anchor="end">雨中公交站　/　15 秒</text>
+  <!-- 图例 -->
+  <path d="M39 131H105" fill="none" stroke="#b73d22" stroke-width="5"/>
+  <circle cx="72" cy="131" r="10" fill="#fffefa" stroke="#b73d22" stroke-width="5"/>
+  <text x="120" y="140" class="bold red">追车压力</text>
+  <path d="M280 131H346" fill="none" stroke="#185c61" stroke-width="5" stroke-dasharray="11 7"/>
+  <path d="M313 119 325 131 313 143 301 131Z" fill="#185c61"/>
+  <text x="363" y="140" class="bold teal">运动强度</text>
+  <text x="804" y="140" class="small" text-anchor="end">导演预判　1 弱 → 5 强</text>
+  <!-- 每列代表一镜，数据点为整镜预判，非瞬时采样 -->
+  <rect x="34" y="176" width="772" height="474" rx="14" fill="#fffefa" stroke="#d4d6cd" stroke-width="2"/>
+  <path fill="#f2f2ec" d="M229 177H373V649H229ZM517 177H661V649H517Z"/>
+  <path fill="none" stroke="#d0d7d1" stroke-width="2" d="M85 228H805M85 298H805M85 368H805M85 438H805M85 508H805"/>
+  <g text-anchor="middle" class="num">
+    <text x="59" y="237">5</text><text x="59" y="307">4</text><text x="59" y="377">3</text>
+    <text x="59" y="447">2</text><text x="59" y="517">1</text>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-width="5">
+    <path d="M157 298 301 228 445 368 589 438 733 508" stroke="#b73d22"/>
+    <path d="M157 298H301L445 438 589 508 733 438" stroke="#185c61" stroke-dasharray="12 7"/>
+  </g>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <circle cx="157" cy="298" r="15" stroke="#b73d22" stroke-width="4" fill="#fffefa"/>
+    <use xlink:href="#g" x="157" y="298"/>
+    <use xlink:href="#r" x="301" y="228"/><use xlink:href="#r" x="445" y="368"/>
+    <use xlink:href="#r" x="589" y="438"/><use xlink:href="#r" x="733" y="508"/>
+    <use xlink:href="#g" x="301" y="298"/><use xlink:href="#g" x="445" y="438"/>
+    <use xlink:href="#g" x="589" y="508"/><use xlink:href="#g" x="733" y="438"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="red num" x="157" y="271">4</text><text class="red num" x="301" y="207">5</text>
+    <text class="red num" x="445" y="346">3</text><text class="red num" x="589" y="416">2</text>
+    <text class="red num" x="733" y="546">1</text>
+    <text class="teal num" x="157" y="341">4</text><text class="teal num" x="301" y="337">4</text>
+    <text class="teal num" x="445" y="476">2</text><text class="teal num" x="589" y="546">1</text>
+    <text class="teal num" x="733" y="416">2</text>
+    <text x="157" y="589" class="bold">追车</text><text x="301" y="589" class="bold">急停</text>
+    <text x="445" y="589" class="bold">模仿</text><text x="589" y="589" class="bold">会意</text><text x="733" y="589" class="bold">回踩</text>
+    <text x="157" y="627" class="small">0–3 秒</text><text x="301" y="627" class="small">3–6 秒</text>
+    <text x="445" y="627" class="small">6–9 秒</text><text x="589" y="627" class="small">9–12 秒</text>
+    <text x="733" y="627" class="small">12–15 秒</text>
+  </g>
+  <!-- 水响与对应镜次同列 -->
+  <text x="58" y="699" class="bold">水响</text>
+  <g text-anchor="middle">
+    <text x="158" y="699" class="teal">—</text>
+    <text x="301" y="699" class="red bold">① 重而散</text>
+    <text x="445" y="699" class="red bold">② 短而脆</text>
+    <text x="589" y="699" class="teal">—</text>
+    <text x="733" y="699" class="red bold">③ 轻轻点</text>
+  </g>
+  <path d="M34 725H806" stroke="#d4d6cd" stroke-width="2"/>
+  <text x="420" y="775" class="bold" text-anchor="middle">追车的压力慢慢消退，最后一次落脚已经是在玩了。</text>
+</svg>

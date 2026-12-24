@@ -1,4 +1,4 @@
 interface:
-  display_name: "镜译 ShotSpeak"
-  short_description: "把日常描述翻译成导演分镜、首尾帧与视频提示词，检查接戏并局部返工"
-  default_prompt: "用 $shotspeak 把这句话写成十五秒分镜和视频提示词：女孩追到站台，车开走了，她却笑了。"
+  display_name: "镜译 · 总导演"
+  short_description: "先访谈再创作，统筹调研、节奏表、SVG 调度图与分模型视频提示词"
+  default_prompt: "用 $shotspeak 想拍一场雨天追车戏，请先问我最关键的问题。"

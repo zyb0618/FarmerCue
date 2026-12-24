@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="808" viewBox="0 0 840 808" role="img" aria-labelledby="title desc">
+  <title id="title">雨中公交站 · 双人踩水的俯视调度</title>
+  <desc id="desc">上方马路，公交车向右驶离。女孩从画左跑到水坑左沿，先看车尾，随后和右边长椅旁的男孩对视。两人连线为对话轴线。摄影机始终在下方店铺侧朝上拍，女孩在左，男孩在右。</desc>
+  <defs>
+    <style>
+      text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:25px;fill:#182d33}
+      .title{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:40px;font-weight:bold}
+      .small{font-size:23px}.bold{font-weight:bold}.red{fill:#b73d22}.teal{fill:#185c61}
+      .move{stroke:#b73d22;stroke-width:5;fill:none;marker-end:url(#red)}
+      .look{stroke:#185c61;stroke-width:3.5;stroke-dasharray:8 6;fill:none;marker-end:url(#teal)}
+      .axis{stroke:#585956;stroke-width:3;stroke-dasharray:17 6 3 6}
+    </style>
+    <marker id="red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 12 6 0 12Z" fill="#b73d22"/></marker>
+    <marker id="teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 12 6 0 12Z" fill="#185c61"/></marker>
+  </defs>
+  <rect width="840" height="808" rx="16" fill="#f6f4ef"/>
+  <path stroke="#b73d22" stroke-width="6" d="M36 34V74"/>
+  <text class="title" x="58" y="69">双人调度 · 俯视图</text>
+  <text class="small teal" x="806" y="65" text-anchor="end">雨中公交站　/　15 秒</text>
+  <!-- 车道与车顶，画面右为行车方向 -->
+  <rect x="34" y="106" width="772" height="530" rx="14" fill="#fffefa" stroke="#d4d6cd" stroke-width="2"/>
+  <path fill="#e1e8e4" d="M34 120Q34 106 48 106H792Q806 106 806 120V238H34Z"/>
+  <path stroke="#fffefa" stroke-width="5" stroke-dasharray="52 24" d="M34 130H806"/>
+  <path d="M34 233H806" stroke="#a5b6af" stroke-width="3"/>
+  <text x="57" y="191" class="teal bold">车道</text>
+  <text x="431" y="191" text-anchor="end" class="red">公交车驶离</text>
+  <g transform="translate(452 148)">
+    <rect width="176" height="67" rx="14" fill="#264c4e"/>
+    <rect x="9" y="8" width="139" height="51" rx="7" fill="#fcf9ee"/>
+    <path d="M154 8H160Q170 8 170 20V47Q170 59 160 59H154Z" fill="#92b4b3"/>
+    <path d="M2 10V22M2 45V57" stroke="#b73d22" stroke-width="7"/>
+    <g stroke="#9eafab" fill="#e2e9e3" stroke-width="2">
+      <rect x="29" y="19" width="38" height="29" rx="4"/><rect x="92" y="19" width="38" height="29" rx="4"/>
+    </g>
+  </g>
+  <path class="move" d="M643 181H773"/>
+  <!-- 站台 -->
+  <text x="57" y="280" class="small teal">雨棚下</text>
+  <g transform="translate(682 272)">
+    <rect width="97" height="55" rx="6" fill="#e9dfc8" stroke="#a69779" stroke-width="2"/>
+    <path d="M0 14H97M0 29H97M0 44H97" stroke="#ac9c80" stroke-width="2"/>
+    <text x="48" y="86" text-anchor="middle" class="small">长椅</text>
+  </g>
+  <!-- 视野仅在轴线下方 -->
+  <path d="M420 588 205 406H635Z" fill="#ddeae5"/>
+  <path d="M205 406 420 588 635 406" fill="none" stroke="#91b1a9" stroke-width="2"/>
+  <path class="axis" d="M47 406H793"/>
+  <text class="small" x="57" y="388">人物轴线</text>
+  <path class="look" d="M303 371 442 215"/>
+  <text class="small teal" x="354" y="273" text-anchor="end">先看车尾</text>
+  <path class="look" d="M311 383Q420 322 529 383"/>
+  <path class="look" d="M529 383Q420 322 311 383"/>
+  <text x="420" y="336" class="small teal" text-anchor="middle">随后对视</text>
+  <path class="move" d="M66 507C148 505 161 423 232 414"/>
+  <text x="84" y="468" class="small red" text-anchor="middle">跑入</text>
+  <!-- 两人和水坑 -->
+  <path d="M300 460C302 428 364 434 406 431S544 426 540 457 451 495 398 494 296 490 300 460Z" fill="#b8dddc"/>
+  <path d="M331 452Q315 460 335 470M350 445Q320 459 355 477M506 442Q542 457 510 473M491 447Q516 460 497 472" fill="none" stroke="#fffefa" stroke-width="3"/>
+  <text class="small teal" x="420" y="470" text-anchor="middle">水坑</text>
+  <g transform="translate(278 406)">
+    <circle r="36" fill="#b73d22" stroke="#fffefa" stroke-width="4"/>
+    <path d="M-4-18 18 0-4 18Z" fill="#fffefa"/>
+    <text x="-22" y="-57" text-anchor="middle" class="bold red">女孩</text>
+    <text x="-22" y="91" text-anchor="middle" class="small">白鞋</text>
+  </g>
+  <g transform="translate(562 406)">
+    <circle r="32" fill="#185c61" stroke="#fffefa" stroke-width="4"/>
+    <path d="M4-16-16 0 4 16Z" fill="#fffefa"/>
+    <text x="22" y="-57" text-anchor="middle" class="bold teal">男孩</text>
+    <text x="22" y="91" text-anchor="middle" class="small">黄靴</text>
+  </g>
+  <!-- 摄影机朝向 -->
+  <path d="M420 555V512" stroke="#185c61" stroke-width="4" marker-end="url(#teal)"/>
+  <path d="M408 580 397 561H443L432 580Z" fill="#182d33"/>
+  <rect x="386" y="583" width="68" height="34" rx="6" fill="#182d33"/>
+  <circle cx="441" cy="600" r="4" fill="#f6f4ef"/>
+  <text class="bold" x="358" y="608" text-anchor="end">店铺侧机位</text>
+  <text x="483" y="608">朝马路拍</text>
+  <!-- 图例与检查要点 -->
+  <path d="M52 686H116" class="move"/><text x="135" y="695">动线</text>
+  <path d="M281 686H348" class="look"/><text x="367" y="695">视线</text>
+  <path d="M510 686H585" class="axis"/><text x="601" y="695">两人连线</text>
+  <path d="M34 725H806" stroke="#d4d6cd" stroke-width="2"/>
+  <text x="420" y="775" class="bold" text-anchor="middle">机位留在轴线的店铺侧，白鞋始终在左，黄靴在右。</text>
+</svg>

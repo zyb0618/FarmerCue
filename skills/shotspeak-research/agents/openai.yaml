@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜译 · 创作调研"
+  short_description: "为短片核对题材资料、画面依据与公开提示词，提炼能执行的导演选择"
+  default_prompt: "用 $shotspeak-research 调研雨天追车的拍法，对照公开提示词并说明如何改写。"
