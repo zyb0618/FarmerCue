@@ -82,6 +82,24 @@ class InstallTests(unittest.TestCase):
                 self.assertNotIn(previous, text.encode())
         self.assertEqual(list(self.skills.rglob("LESSONS.md")), [])
 
+    def test_shorts_rubric_is_identical_and_counted_once(self):
+        self.install()
+        heading = "### 45 秒选片评分 v0.9"
+        def rubric(path):
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(text.count(heading), 1)
+            return text.split(heading, 1)[1].split("\n##", 1)[0].strip()
+        guide = rubric(ROOT / "docs" / "audience.md")
+        for name in ("shotspeak", "shotspeak-review"):
+            self.assertEqual(rubric(self.skills / name / "SKILL.md"), guide)
+        rows = [r.split("|") for r in guide.splitlines() if r.startswith("| ")][2:]
+        weights = [int(row[2]) for row in rows]
+        self.assertEqual(weights, [25, 20, 20, 8, 12, 10, 5])
+        self.assertEqual(sum(weights), 100)
+        self.assertEqual(sum(weights[2:5]), 40)
+        self.assertEqual(sum(weights[:5]), 85)
+        self.assertEqual((ROOT / "ShotSpeak.md").read_text(encoding="utf-8").count(guide), 2)
+
     def test_check_does_not_create_missing_directories(self):
         self.install("--check", success=False)
         self.assertEqual(list(self.project.iterdir()), [])

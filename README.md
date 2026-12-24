@@ -10,7 +10,7 @@
 
 </div>
 
-**v0.8**　[短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
+**v0.9**　[短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
 
 ### 一条链接交给 AI
 
@@ -128,6 +128,10 @@ $shotspeak-review 这段尾帧突然暗了，只改光线，动作和构图都�
 
 独立 45 秒原创片默认考虑短视频传播，已有用途、画幅与美术决定优先。专题中的 [沙城示例和九份源码与资料](docs/audience.md) 说明如何从第一眼试到最后一帧。
 
+> 用同一把尺给这几篇重新评分。先给我看稿子，AI 的分数单独放。
+
+[新版选片量表](docs/audience.md) 把 85 分留给视觉张力、审美独特性和传播潜力，另外 15 分看时长与心理回报。制作风险单列。你可以只给总分，或直接说哪一秒想划走。
+
 ## 改一句，留下原来拍得好的地方
 
 > “帆吹得有点过，收一点。船还要快，水彩和贴水跟拍都别动。只留风和水。”
@@ -214,8 +218,8 @@ $shotspeak-review 这段尾帧突然暗了，只改光线，动作和构图都�
 - **[15 秒《雨停之前》](docs/handbook.md)**　同一句追车故事，两种演法。拆开五个镜头，给出首帧、尾帧、完整提示词和三次水声的设计。
 - **[45 秒《最后一球》](docs/field-notes.md#试拍最后一球)**　分三段拍完一场姐弟对戏。两句一模一样的“最后一球”，意思为什么变了？
 - **[四次返工](docs/field-notes.md)**　飞鸟匀速漂移、踢球变成轻功、门窗换位、片尾骤暗。
-- **[四十八道测试题](docs/checks.md)**　拿自己的模型试，先检查有没有改掉作者的意思。
+- **[五十二道测试题](docs/checks.md)**　拿自己的模型试，先检查有没有改掉作者的意思。
 
 ---
 
-**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.8　/　封面为 AI 生成的故事示意图。
+**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.9　/　封面为 AI 生成的故事示意图。
