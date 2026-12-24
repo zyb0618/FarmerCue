@@ -1,4 +1,4 @@
 interface:
-  display_name: "镜译 · 审片与返工"
-  short_description: "定位动作跳变、画风漂移与剪辑问题，给出局部改稿和验证方法"
-  default_prompt: "用 $shotspeak-review 排查最后一秒突然变暗的原因，只修结尾，保留原动作。"
+  display_name: "镜译 · 审片与试拍"
+  short_description: "检查导演方案，按预算选择试拍镜头，给出最小改稿与验收方法"
+  default_prompt: "用 $shotspeak-review 检查我这个结尾有没有多余的镜头，只能试拍一次。"

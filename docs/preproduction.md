@@ -10,6 +10,10 @@
 >
 > **作者**　要看得懂，但别太刻意。
 >
+> **镜译**　用什么视频工具？哪些图要当真实首尾，哪些只是参考？如果画风还没定，我建议先拿站台同一画面对比三种画法，想先看吗？
+>
+> **作者**　模型未定，我有一张只参考用色的水彩画。画风已定，不需要再选。能试一次，再做正式版。
+>
 > **镜译**　可以在站台加一个穿黄雨靴的小男孩吗？我推荐让他模仿女孩踩水，女孩再轻轻踩回去。如果你更喜欢独角戏，就让她用没能拦住车的手把湿头发往后一捋。
 >
 > **作者**　可以，加小男孩。别说话。
@@ -18,7 +22,7 @@
 
 这一轮已经决定了演员人数、叙事因果、最后一个动作和声音设计。无需再问作者想用多少毫米镜头。
 
-普通模式一次只问一个问题。深度模式先理清前后依赖，独立的问题可在同一轮提出，最后复述共同决定。给出的建议可以被否决，**不要替作者回答自己的问题**。思路取自 [grill-me 入口](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) 和 [grilling 访谈方法](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)，这里把它改成创作访谈。
+普通模式先问关键的创作选择，再把相关的工具、素材与风格问题合成一次简短确认。深度模式先理清前后依赖，独立的问题可在同一轮提出，最后复述共同决定。给出的建议可以被否决，**不要替作者回答自己的问题**。思路取自 [grill-me 入口](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) 和 [grilling 访谈方法](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)，这里把它改成创作访谈。
 
 ## 02　带着难题找资料
 

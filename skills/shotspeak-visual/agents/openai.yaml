@@ -1,4 +1,4 @@
 interface:
   display_name: "镜译 · 美术与首尾帧"
-  short_description: "拆解画风与构图，设计可以接续运动的首帧、尾帧及参考图说明"
-  default_prompt: "用 $shotspeak-visual 为一场雨天追车戏设计能立即起跑的首帧，手绘横屏。"
+  short_description: "同一镜头对比三种美术选择，建立角色与场景设定，设计首尾帧"
+  default_prompt: "用 $shotspeak-visual 用同一个登船瞬间，比较三种不同的画法，再决定首帧风格。"
