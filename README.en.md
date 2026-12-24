@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.11** · [Directing lessons from three shorts](docs/directing.md) · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.11.1** · [Directing lessons from three shorts](docs/directing.md) · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
 
@@ -35,7 +35,7 @@ he turns the sign to OPEN. Don't explain why. No other characters.
 Give me a 15-second vertical shot list and one copy-ready video prompt.
 ~~~
 
-If you attach an image, say whether it is a literal first frame, a character reference, or a style reference. For a new idea, expect a question and a recommendation before drafting. Ask for a deep interview or say “draft directly” to skip it. Full plans include staging and pacing diagrams as static SVG files or source. Research needs a host with access to the relevant sources. Use your preferred video tool to generate footage. Timing is an editing target, subject to that tool’s controls.
+If you attach an image, say whether it is a literal first frame, a character reference, or a style reference. When a decision is open, use the chat’s tappable choices if available. Select one input mode or combine compatible styles. Free text also works, including “B + C” in text-only chats. Ask for a deep interview or say “draft directly” to skip it. Full plans include staging and pacing diagrams as static SVG files or source. Research needs a host with access to the relevant sources. Use your preferred video tool to generate footage. Timing is an editing target, subject to that tool’s controls.
 
 ### Before spending credits
 
@@ -100,6 +100,6 @@ For a scored review, request the [short-film rubric](docs/audience.md). It gives
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [sixty practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [sixty-one practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.11 · AI-generated cover illustration
+Yibo · ShotSpeak 0.11.1 · AI-generated cover illustration

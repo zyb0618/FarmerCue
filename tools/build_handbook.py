@@ -8,7 +8,7 @@ ORDER = ("shotspeak",) + tuple(
     "shotspeak-" + part
     for part in "translate story visual motion continuity review research adapt".split()
 )
-INTRO = """# 镜译 ShotSpeak 0.11 · AI 短片导演工作手册
+INTRO = """# 镜译 ShotSpeak 0.11.1 · AI 短片导演工作手册
 
 直接按本次请求创作。没有题目时只问“你脑中最想留下哪个画面？一句话就够。”已有创意就从未确认的条件开始。明确要求出稿或只修一处时直接做。
 

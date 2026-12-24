@@ -96,6 +96,18 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(manual.count(label), 1)
         self.assertNotRegex(manual, r"(?m)^## .+\n\n#")
 
+    def test_interview_choices_reach_installed_and_single_file_editions(self):
+        self.install()
+        for path in [self.skills / "shotspeak" / "SKILL.md", ROOT / "ShotSpeak.md"]:
+            text = path.read_text(encoding="utf-8")
+            interview = text.split("## 新片访谈", 1)[1].split("\n## ", 1)[0]
+            for term in ("可点击选项", "单选", "多选", "自由补充", "纯文本", "BC 结合", "只问缺项"):
+                self.assertIn(term, interview, path)
+        for role in ("shotspeak-visual", "shotspeak-adapt"):
+            body = (self.skills / role / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("可点击", body)
+            self.assertIn("多选", body)
+
     def test_shorts_rubric_is_identical_and_counted_once(self):
         self.install()
         heading = "### 45 秒选片评分 v0.10"
