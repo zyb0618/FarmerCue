@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜译 · 连续性与接戏"
+  short_description: "核对人物站位、目光、道具归属和声画连续性，衔接多段短片"
+  default_prompt: "用 $shotspeak-continuity 续写下一镜，姐姐刚松手，弟弟在画右接稳了皮球。"

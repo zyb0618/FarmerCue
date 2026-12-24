@@ -1,0 +1,50 @@
+# ShotSpeak · 镜译
+
+**Turn a rough idea into a scene an actor and camera operator can follow.** One director and six specialist skills for AI short films.
+
+[中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
+
+![A woman in a red jacket chasing a bus in the rain](assets/rain.webp)
+
+> She runs for the bus. It pulls away. She smiles.
+
+Stay with her instead of following the bus. Let her raised hand hang in the air for half a beat. She uses it to brush wet hair off her forehead and smiles. As the engine recedes, we hear the rain hitting the shelter again.
+
+That small gesture is the point of ShotSpeak. A direction like “make it a little awkward” becomes something visible, with room for the audience to interpret it.
+
+## Start in a chat
+
+Download [ShotSpeak.md](ShotSpeak.md) with GitHub’s Raw or download button. Attach the file to a chat that can read Markdown, or paste its contents. The instructions and cases are in Chinese. Ask for an answer in your preferred language. Try this:
+
+~~~text
+Use the attached ShotSpeak guide. Reply in English.
+An old bookshop closes for good tomorrow. As the owner leaves tonight,
+he turns the sign to OPEN. Don't explain why. No other characters.
+Give me a 15-second vertical shot list and one copy-ready video prompt.
+~~~
+
+If you attach an image, say whether it is a literal first frame, a character reference, or a style reference. The guide produces text. Use your preferred video tool to generate footage. Timing is an editing target, subject to that tool’s controls.
+
+## Install in a project
+
+In a Codex project, copy the desired folders from [skills](skills) into the project's `.agents/skills/` directory, keeping the folder names. Check for existing versions first. Reopen the project and select a skill by name. For other hosts, follow their local discovery instructions. An ordinary chat can use the single-file version without installation.
+
+| Skill | Use it for |
+| --- | --- |
+| [shotspeak](skills/shotspeak/SKILL.md) | Choose the relevant methods and deliver one coherent plan |
+| [shotspeak-translate](skills/shotspeak-translate/SKILL.md) | Translate casual notes into observable action, framing and sound |
+| [shotspeak-story](skills/shotspeak-story/SKILL.md) | Find a choice that changes the meaning of the scene |
+| [shotspeak-visual](skills/shotspeak-visual/SKILL.md) | Separate reference roles and design reachable keyframes |
+| [shotspeak-motion](skills/shotspeak-motion/SKILL.md) | Choreograph movement, camera paths and sound cues |
+| [shotspeak-continuity](skills/shotspeak-continuity/SKILL.md) | Match screen direction, gaze and prop ownership across cuts |
+| [shotspeak-review](skills/shotspeak-review/SKILL.md) | Preserve what worked and test a targeted revision |
+
+The director works on its own. Loading other skills depends on the host. The single-file edition contains every method. No API keys, code execution or dedicated model are required by these files.
+
+## What sets it apart
+
+ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
+
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), or [eight practice prompts](docs/checks.md). These examples are written in Chinese.
+
+Yibo · ShotSpeak 0.1 · AI-generated cover illustration

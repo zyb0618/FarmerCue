@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜译 · 导演翻译器"
+  short_description: "把口语和含糊的审美要求改写成可拍的动作、镜头与同步声音"
+  default_prompt: "用 $shotspeak-translate 把“她想说再见又忍住了”翻译成镜头语言，保留原意。"

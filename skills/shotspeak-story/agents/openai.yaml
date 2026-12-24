@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜译 · 短片编剧"
+  short_description: "从一句灵感提炼情绪变化，设计有因果、有留白的短片故事与对白"
+  default_prompt: "用 $shotspeak-story 把“姐姐说这是最后一球”写成四十五秒的短片故事。"

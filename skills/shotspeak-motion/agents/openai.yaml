@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜译 · 动作与运镜"
+  short_description: "设计有重量的动作、摄影机路径、表演节拍与逐镜同步声效"
+  default_prompt: "用 $shotspeak-motion 设计十五秒白鹭从浅滩起飞、掠过石桥的长镜头。"
