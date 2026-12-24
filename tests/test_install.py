@@ -62,6 +62,24 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(sample.stat().st_mtime_ns, before)
         self.assertEqual(other.read_bytes(), b"keep me")
 
+    def test_review_method_reaches_each_skill_without_importing_project_history(self):
+        record = self.project / "LESSONS.md"
+        previous = "已有的项目记录，仅属于当前创作目录。".encode()
+        record.write_bytes(previous)
+        self.install()
+        self.install("--check")
+        self.assertEqual(record.read_bytes(), previous)
+        manual = (ROOT / "ShotSpeak.md").read_text(encoding="utf-8")
+        for src in SKILLS:
+            with self.subTest(skill=src.name):
+                text = (self.skills / src.name / "SKILL.md").read_text(encoding="utf-8")
+                body = text.split("---\n", 2)[-1].strip().split("\n", 1)[1]
+                self.assertIn("Harness² v1.1", body)
+                self.assertIn("故事逻辑与空间逻辑", body)
+                self.assertIn(body, manual)
+                self.assertNotIn(previous, text.encode())
+        self.assertEqual(list(self.skills.rglob("LESSONS.md")), [])
+
     def test_check_does_not_create_missing_directories(self):
         self.install("--check", success=False)
         self.assertEqual(list(self.project.iterdir()), [])

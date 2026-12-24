@@ -4,7 +4,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.5** · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.6** · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
 
@@ -49,6 +49,12 @@ Trace each decision back to what the character could know at that moment. Then w
 
 Repeat both checks after a rewrite, a tighter word limit or a change of camera. Recheck the affected shots against the original constraints. Storyboards and reviews include brief findings. Prompt-only replies keep them out of the text. A script check cannot establish what happened in unseen footage.
 
+### Learn from each revision
+
+Personal Harness² v1.1 is built into the nine skills and the single-file edition. Quick rewrites stay brief. For revisions, keep a known good draft, test one change, and check what got worse. If the same mistake returns, change the review method too. Try the new check against an old failure and a successful scene before adopting it.
+
+Keep project decisions separate from untested ideas. Reuse a method across projects only when the evidence supports it and the author has confirmed its scope. See the [worked example](docs/harness.md) and [review log](templates/LESSONS.md). With permission, the assistant can maintain LESSONS.md in the film’s own folder. Otherwise, take the handoff card with you. This process does not train the model.
+
 ### Continue in a new chat
 
 Ask for a handoff card and bring it, the relevant assets and ShotSpeak.md to the new chat. For larger projects, copy the [five blank templates](templates) into a private folder. They cover the creative brief, visual bible, director’s decisions, continuity and test results. The chat edition also works without these files. It does not automatically remember other conversations.
@@ -84,6 +90,6 @@ The director works on its own. Loading other skills depends on the host. The sin
 
 ShotSpeak focuses on short scenes and small repairs. It starts from the last usable frame of the actual clip, tracks who holds each prop, and separates observed defects from proposed fixes. For broader screenplay development see [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills). For episodic adaptation see [drama-skills](https://github.com/zenstory-ai/drama-skills).
 
-Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [thirty practice prompts](docs/checks.md). These examples are written in Chinese.
+Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [thirty-six practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.5 · AI-generated cover illustration
+Yibo · ShotSpeak 0.6 · AI-generated cover illustration
