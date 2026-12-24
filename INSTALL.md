@@ -4,11 +4,13 @@
 
 **For AI agents** — When the user requests installation, install and verify all nine ShotSpeak skills in the current project. Use the host mapping below. For chat-only use, read the single-file guide in this session.
 
-[仓库](https://github.com/zyb0618/FarmerCue) · [可检查的安装程序](https://github.com/zyb0618/FarmerCue/blob/main/install.py) · [普通对话版](https://raw.githubusercontent.com/zyb0618/FarmerCue/main/ShotSpeak.md)
+[仓库](https://github.com/zyb0618/FarmerCue) · [可检查的安装程序](install.py) · [普通对话版](ShotSpeak.md)
+
+使用当前有权访问仓库的 GitHub 会话、仓库文件工具或已授权的本地克隆。若链接返回 404，先试已授权的仓库文件工具或本地副本。若都无法读取，说明无法核实访问权限，请用户通过宿主授权或指定已有副本。不要索要或发送密码、令牌、密钥，也不要改用公开镜像。
 
 ## 先选路径
 
-- **能写项目的 AI**　使用当前已打开的项目根目录。先记下它的绝对路径，再下载仓库。按实际宿主选下面一行。只装到这个项目，保留其他技能与本地改动。不需要 API Key、管理员权限或修改全局设置。
+- **能写项目的 AI**　使用当前已打开的项目根目录。先记下它的绝对路径，再获取源码。按实际宿主选下面一行。只装到这个项目，保留其他技能与本地改动。不需要 API Key、管理员权限或修改全局设置。
 - **只能聊天，或用户只想试用**　直接到文末的“本次对话启用”。不要把临时运行环境当成用户的项目。
 - **有多个可能的项目，或平台需要用户确认**　只确认缺少的目标或权限。若用户仅要求解释链接，按其要求介绍即可。
 
@@ -23,7 +25,9 @@
 
 ## 自动安装与验收
 
-1. 取官方仓库 main 分支的同一份快照，放入新建的临时目录。已有这份源码可直接复用。用 Git 时执行下列命令，把占位符换成实际路径。不能使用 Git 时，可读取 [GitHub 快照](https://github.com/zyb0618/FarmerCue/archive/refs/heads/main.zip) 或通过 GitHub 文件工具获取安装程序和 skills 目录。
+**使用私有源码时，写入前先检查目标。** 优先使用独立的本地项目或获准使用源码的私有项目。若目标会公开同步，先把私有文件与公开内容隔离。不要自动暂存、提交或推送安装文件。安装器只复制文件，不会改动 Git 配置。
+
+1. 从官方仓库 main 分支取同一版本的源码。已有授权克隆时，跳过第一条命令，把 `TEMP/ShotSpeak` 换成克隆根目录。否则用已授权的 Git 在目标项目之外新建临时副本。克隆不可用时，用有权限的 GitHub 会话下载仓库 ZIP，或让仓库文件工具锁定 main 当前提交，读取 [install.py](install.py) 和 [skills](skills) 目录，按原目录结构保存。
 2. 检查 install.py 和待安装的文本。按上表替换 HOST。安装程序仅使用 Python 3.9+ 标准库，离线复制指定文件。Windows 可将 python3 换成 py -3。PROJECT 是用户的项目，不能填成刚下载的临时目录。
 
 ~~~sh
@@ -55,6 +59,6 @@ shotspeak-visual
 
 ## 本次对话启用
 
-读取 [ShotSpeak.md 全文](https://raw.githubusercontent.com/zyb0618/FarmerCue/main/ShotSpeak.md)。原始链接不可读时用 [GitHub 文件页](https://github.com/zyb0618/FarmerCue/blob/main/ShotSpeak.md) 或仓库文件工具读取。把它用于本次创作，说明仅在当前对话生效。如果只能读到本页，可以先用以下简版，并说明没有加载完整手册。
+用当前有权访问的 GitHub 会话打开 [手册全文](https://github.com/zyb0618/FarmerCue/blob/main/ShotSpeak.md)，或用仓库文件工具、本地克隆读取同一仓库根目录的 [ShotSpeak.md](ShotSpeak.md)。把它用于本次创作，说明仅在当前对话生效。如果只能读到本页，可以先用以下简版，并说明没有加载完整手册。
 
 新片先问最影响故事的一件事，再确认视频模型、参考图或视频负责什么、是否试三版美术。直接要成稿就按指定范围交付。先想观众应在哪一拍读懂变化，再写人物行动、机位、时长和声音。每次修改都从人物当时能知道什么、镜头实际能看见什么两方面核验，修正后检查前后镜。只要提示词就省去说明。还没给创意时，先问“你脑中最想留下哪个画面？一句话就够。”

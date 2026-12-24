@@ -9,8 +9,10 @@
 ### Send one link to your AI
 
 ~~~text
-Install and verify ShotSpeak in this project using https://raw.githubusercontent.com/zyb0618/FarmerCue/main/INSTALL.md
+Install and verify ShotSpeak in this project using https://github.com/zyb0618/FarmerCue/blob/main/INSTALL.md
 ~~~
+
+This repository is private. The agent needs its own authorized access. If it cannot open the link, point it to `INSTALL.md` at the root of your local clone. Keep tokens and keys out of chat.
 
 A project agent with file access can install all nine skills and check their contents. A chat assistant can use the manual in the current conversation. [Installation instructions](INSTALL.md) · [Installer source](install.py)
 
@@ -24,7 +26,7 @@ That small gesture is the point of ShotSpeak. A direction like “make it a litt
 
 ## Start in a chat
 
-Download [ShotSpeak.md](ShotSpeak.md) with GitHub’s Raw or download button. Attach the file to a chat that can read Markdown, or paste its contents. The instructions and cases are in Chinese. Ask for an answer in your preferred language. Try this:
+Ask an assistant with repository access to read [ShotSpeak.md](ShotSpeak.md) directly. You can also attach the file from your local clone or paste its contents in a chat approved for this material. The instructions and cases are in Chinese. Ask for an answer in your preferred language.
 
 ~~~text
 Use the attached ShotSpeak guide. Reply in English.
@@ -52,6 +54,8 @@ Repeat both checks after a rewrite, a tighter word limit or a change of camera. 
 Ask for a handoff card and bring it, the relevant assets and ShotSpeak.md to the new chat. For larger projects, copy the [five blank templates](templates) into a private folder. They cover the creative brief, visual bible, director’s decisions, continuity and test results. The chat edition also works without these files. It does not automatically remember other conversations.
 
 ## Install in a project
+
+Use a local project or an authorized private project. Keep these files out of public commits.
 
 The [installer](install.py) uses Python 3.9+ and a local copy of this repository. From the target project, run the following commands. Choose the host ID from the [directory table](INSTALL.md). Supported IDs include codex, claude-code, antigravity, cursor and opencode.
 
