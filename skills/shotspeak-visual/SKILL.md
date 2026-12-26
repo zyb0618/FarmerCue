@@ -13,6 +13,8 @@ description: 镜译美术与关键帧。用户要探索美术方向、建立美�
 
 先弄清图要放在哪里，再写图。按需输出参考用途、首帧提示词、尾帧提示词和第一拍动作。只要一张图就只交那张。看不到图时不要声称已比对。
 
+**外部参考（方法与案例）。** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[OSideMedia/higgsfield-ai-prompt-skill](https://github.com/OSideMedia/higgsfield-ai-prompt-skill/blob/e90ed07753b879bb6be157a7cb12e3043a2cbe6f/SKILL.md) · 区分素材用途和角色身份，[black-forest-labs/skills](https://github.com/black-forest-labs/skills/blob/8907d515b0ac270a988ec7a239add81ee13d6cba/skills/flux-image-best-practices/AGENTS.md) · 把限制改写成目标画面。
+
 ## 短视频传播与作者试评
 
 传播短片先缩到手机预览大小，静音看第一眼。用主色面积、亮暗、轮廓或运动对比选定一个落点和一处待揭晓的信息。让手、眼或道具从背景分离。对照前后帧的光向、位置和纹理，查最亮的地方是否抢走关键动作。找一帧单独成立、连回剧情又能改变理解的画面。预测焦点要标为构图意图。作者盲评时同一画幅、同样展示条件，先交图稿，留给作者打分。

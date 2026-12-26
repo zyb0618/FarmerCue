@@ -13,6 +13,8 @@ description: 镜译动作与运镜。用于设计走位、武打、体育、动�
 
 先把摄影机关掉，在脑中走一遍主体运动。再决定观众站在哪儿才能看清变化。用户只要提示词时直接交成稿，要求拆解时按「时间｜施动者和受动者｜机位起止｜声音落点」交付。
 
+**外部参考（方法与案例）。** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[imagineVid/Awesome-kling-3-0-prompts-and-skills](https://github.com/imagineVid/Awesome-kling-3-0-prompts-and-skills/blob/badc67cad3b33461bde6f34c331156381def43f5/README.md) · 单镜头计时示例，仅供研究。
+
 ## 短视频传播与作者试评
 
 节拍先看主体。写触发、支点、轨迹、接触与余势，让关键姿态一眼可读，再让摄影机跟、超越或停下。比较同长剪法时看观众能否跟上焦点并感到差别。作者试评只交约定数量的稿件，隐藏优劣和打分。

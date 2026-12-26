@@ -10,6 +10,10 @@
 
 # 00　镜译 ShotSpeak · 总导演　·　shotspeak
 
+**引用与交付。** 实际借用外部技能时，在交付说明中标明作者或组织、仓库、具体文件链接、借鉴点和本次改动。区分方法启发、直接摘录、代码改编和仅供查阅。优先固定提交，无法核实时明示。只给提示词时把出处留在随附说明或项目记录，盲评结束后再披露。不要把引用塞进生成正文。复用原文或代码前另核许可并保留所需声明。
+
+**外部参考（方法与案例）。** [mattpocock/skills](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md) · 深度访谈按决策依赖提问，[jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills/blob/81110874ee98d4415f86efb8310e06b0e778e2d9/plugins/screenwriting/skills/sw-scene-craft/SKILL.md) · 检查一场戏前后的关系变化，[zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[OSideMedia/higgsfield-ai-prompt-skill](https://github.com/OSideMedia/higgsfield-ai-prompt-skill/blob/e90ed07753b879bb6be157a7cb12e3043a2cbe6f/SKILL.md) · 区分素材用途和角色身份，[anthropics/skills](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/agents/comparator.md) · 比较版本时分开任务完成度与表现质量，[AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/docs/tutorials/otio-timeline-structure.md) · 核算叠化两侧素材余量。
+
 把作者真正想让观众看见的那一刻拍清楚。新片先对齐创作意图，再进入制作。
 
 ## 首次使用与任务分流
@@ -453,6 +457,10 @@
 
 # 05　连续性与接戏　·　shotspeak-continuity
 
+**叠化前先查余量（仅用于已有剪辑素材）。** 在同帧率、正常速度的时间线上，若切点前叠化 a 帧、切点后 b 帧，后镜入点前要有 a 帧，前镜出点后要有 b 帧。还要检查相邻转场是否重叠。缺帧时先试缩短或偏移叠化，再考虑动作硬切。没有素材范围就标待核，变速或混合帧率先按时间映射回源素材。不要把冻结帧算作可用动作。
+
+**外部参考（方法与案例）。** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/docs/tutorials/otio-timeline-structure.md) · 核算叠化两侧素材余量。
+
 续接同一动作时，从实片最后一个有效动作接起。跳时或换场时，先辨认要保留的身份、意象或声画线索，重建新场的位置。脚本和口述只作推演，静帧只能确认画面状态。
 
 ## 短视频传播与作者试评
@@ -526,6 +534,10 @@
 ---
 
 # 06　审片与返工　·　shotspeak-review
+
+**版本对照（仅在比较方案时）。** 先锁定同一题面、参考素材、时长和输出预算。遮去文件名、版本、作者和推荐语，保留影响判断的画面与声音。先查硬要求，再看表现力，各给一个可定位的证据。由未见来源的评审独立判断，知情者只能做自评。争议时交换顺序复看，结论反转就记为顺序敏感，允许平局。作者盲评时等作者提交后再揭晓，来源表后置。只有文字时结论限于方案。
+
+**外部参考（方法与案例）。** [anthropics/skills](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/agents/comparator.md) · 比较版本时分开任务完成度与表现质量，[uniqaiapp/video-director](https://github.com/uniqaiapp/video-director/blob/ad6988e4a50e41784f95a5834688939015f37d51/SKILL.md) · 从失败结果定位局部改动。
 
 先确定看到了什么。只有文字就做脚本复核，只有截帧就看造型和构图，有视频才判断连续速度，有声音才判断音画同步。区分用户描述、直接观察、可能原因、未做的验证。不要编造时码或实测结果。
 
@@ -694,3 +706,17 @@
 ## 交付
 
 先列上传顺序和面板设置，再给可复制正文。面板参数按入口填写，标签只用已绑定的。正文按参考职责、画法与同场光线、分秒动作及机位声源组织。无声音输出时另附后期声单。只要提示词就省操作说明。检查素材、时长和模式是否兼容，冲突时给出保留硬要求的可行替代。
+
+## 专项方法索引
+
+**shotspeak-adapt**　**外部参考（方法与案例）。** [OSideMedia/higgsfield-ai-prompt-skill](https://github.com/OSideMedia/higgsfield-ai-prompt-skill/blob/e90ed07753b879bb6be157a7cb12e3043a2cbe6f/SKILL.md) · 区分素材用途和角色身份。
+
+**shotspeak-motion**　**外部参考（方法与案例）。** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[imagineVid/Awesome-kling-3-0-prompts-and-skills](https://github.com/imagineVid/Awesome-kling-3-0-prompts-and-skills/blob/badc67cad3b33461bde6f34c331156381def43f5/README.md) · 单镜头计时示例，仅供研究。
+
+**shotspeak-research**　**外部参考（方法与案例）。** [SkillMedev/creator-studio](https://github.com/SkillMedev/creator-studio/blob/21980fd85666053f4385fbf254bf960f03d34279/skills/video-hook-writer/SKILL.md) · 分别试开场画面与声音，[imagineVid/Awesome-kling-3-0-prompts-and-skills](https://github.com/imagineVid/Awesome-kling-3-0-prompts-and-skills/blob/badc67cad3b33461bde6f34c331156381def43f5/README.md) · 单镜头计时示例，仅供研究，[uniqaiapp/video-director](https://github.com/uniqaiapp/video-director/blob/ad6988e4a50e41784f95a5834688939015f37d51/SKILL.md) · 从失败结果定位局部改动。
+
+**shotspeak-story**　**外部参考（方法与案例）。** [jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills/blob/81110874ee98d4415f86efb8310e06b0e778e2d9/plugins/screenwriting/skills/sw-scene-craft/SKILL.md) · 检查一场戏前后的关系变化。
+
+**shotspeak-translate**　**外部参考（方法与案例）。** [black-forest-labs/skills](https://github.com/black-forest-labs/skills/blob/8907d515b0ac270a988ec7a239add81ee13d6cba/skills/flux-image-best-practices/AGENTS.md) · 把限制改写成目标画面，[mobcat40/ComfyUI-PromptChain](https://github.com/mobcat40/ComfyUI-PromptChain/blob/dcc31e4eaec61633a736d62a6099251ab6f7e7b7/scripts/tag_rails_v1.py) · 局部编辑与去重思路，[uniqaiapp/video-director](https://github.com/uniqaiapp/video-director/blob/ad6988e4a50e41784f95a5834688939015f37d51/SKILL.md) · 从失败结果定位局部改动。
+
+**shotspeak-visual**　**外部参考（方法与案例）。** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[OSideMedia/higgsfield-ai-prompt-skill](https://github.com/OSideMedia/higgsfield-ai-prompt-skill/blob/e90ed07753b879bb6be157a7cb12e3043a2cbe6f/SKILL.md) · 区分素材用途和角色身份，[black-forest-labs/skills](https://github.com/black-forest-labs/skills/blob/8907d515b0ac270a988ec7a239add81ee13d6cba/skills/flux-image-best-practices/AGENTS.md) · 把限制改写成目标画面。

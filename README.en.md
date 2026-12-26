@@ -1,5 +1,7 @@
 # ShotSpeak · 镜译
 
+[Third-party methods, pinned sources and licenses](SOURCES.md)
+
 **Turn a rough idea into a scene an actor and camera operator can follow.** One director and eight specialist skills for AI short films.
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)

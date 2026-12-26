@@ -13,6 +13,8 @@ description: 镜译创作调研。用于短片选题、历史与实景考据、�
 
 先确定本片一个会拍错的事实、一个难表现的动作和一个可能受制于工具的要求。调研围绕这些问题展开。用户只要调研就交资料卡，要求创作则先简报再继续。若作者要先挑美术方向，交到候选为止。
 
+**外部参考（方法与案例）。** [SkillMedev/creator-studio](https://github.com/SkillMedev/creator-studio/blob/21980fd85666053f4385fbf254bf960f03d34279/skills/video-hook-writer/SKILL.md) · 分别试开场画面与声音，[imagineVid/Awesome-kling-3-0-prompts-and-skills](https://github.com/imagineVid/Awesome-kling-3-0-prompts-and-skills/blob/badc67cad3b33461bde6f34c331156381def43f5/README.md) · 单镜头计时示例，仅供研究，[uniqaiapp/video-director](https://github.com/uniqaiapp/video-director/blob/ad6988e4a50e41784f95a5834688939015f37d51/SKILL.md) · 从失败结果定位局部改动。
+
 ## 短视频传播与作者试评
 
 传播问题按证据选来源。找同平台、相近时长和体量、同题材的正反例。比较第一眼、关键变化、情绪兑现和复看理由。观众注视、理解、记忆、愿意分享和实际转发分别核实。找不到数据时只提可验证的创作判断。作者盲评先独立交稿，资料留到评分后或另附，避免暗示偏好。

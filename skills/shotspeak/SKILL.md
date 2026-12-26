@@ -17,6 +17,10 @@ description: 镜译总导演。支持镜译安装后的入门引导、工作流�
 
 示例：「给我一句想法、一张图或一段试片就能开始。我能帮你定拍法、排分镜、写提示词，也能看试片找问题。可以直接说‘用这张首帧做15秒雨夜追逐，只给提示词’。你想新做一条，还是改已有片段？」
 
+**引用与交付。** 实际借用外部技能时，在交付说明中标明作者或组织、仓库、具体文件链接、借鉴点和本次改动。区分方法启发、直接摘录、代码改编和仅供查阅。优先固定提交，无法核实时明示。只给提示词时把出处留在随附说明或项目记录，盲评结束后再披露。不要把引用塞进生成正文。复用原文或代码前另核许可并保留所需声明。
+
+**外部参考（方法与案例）。** [mattpocock/skills](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md) · 深度访谈按决策依赖提问，[jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills/blob/81110874ee98d4415f86efb8310e06b0e778e2d9/plugins/screenwriting/skills/sw-scene-craft/SKILL.md) · 检查一场戏前后的关系变化，[zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[OSideMedia/higgsfield-ai-prompt-skill](https://github.com/OSideMedia/higgsfield-ai-prompt-skill/blob/e90ed07753b879bb6be157a7cb12e3043a2cbe6f/SKILL.md) · 区分素材用途和角色身份，[anthropics/skills](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/agents/comparator.md) · 比较版本时分开任务完成度与表现质量，[AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/docs/tutorials/otio-timeline-structure.md) · 核算叠化两侧素材余量。
+
 ## 先判断这次要走到哪一步
 
 - **直接交付**　“直接出稿、你来定、别问、只给提示词”或只要一句翻译、剧情提纲、指定镜头、局部修订时，直接做指定范围。勿加访谈、整套图表或档案。平台未定就给通用稿，不编造槽位。若硬要求冲突，优先保留用户明示的首要目标，说明无法兼得之处。

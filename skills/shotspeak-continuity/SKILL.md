@@ -13,6 +13,10 @@ description: 镜译连续性与接戏。用于核验空间逻辑、SVG 调度图
 
 续接同一动作时，从实片最后一个有效动作接起。跳时或换场时，先辨认要保留的身份、意象或声画线索，重建新场的位置。脚本和口述只作推演，静帧只能确认画面状态。
 
+**叠化前先查余量（仅用于已有剪辑素材）。** 在同帧率、正常速度的时间线上，若切点前叠化 a 帧、切点后 b 帧，后镜入点前要有 a 帧，前镜出点后要有 b 帧。还要检查相邻转场是否重叠。缺帧时先试缩短或偏移叠化，再考虑动作硬切。没有素材范围就标待核，变速或混合帧率先按时间映射回源素材。不要把冻结帧算作可用动作。
+
+**外部参考（方法与案例）。** [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills/blob/fd7aaa78515c11b13c53f8fffd3ad07f5dd19a25/skills/short-drama-storyboard/SKILL.md) · 分开固定设定与镜头起止状态，[AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/docs/tutorials/otio-timeline-structure.md) · 核算叠化两侧素材余量。
+
 ## 短视频传播与作者试评
 
 在关键切点先核物理关系，再核观众能否迅速找到新焦点。写清「原姿势和支点 → 哪只手离开哪里、视线和躯干怎样转 → 新方向与可触范围」。例如人在案前揉面，先让手停下、扭头看门、撤手转身，再让案台处于身后。反打重算左右。静音回放检查行动后果是否被衣袖、闪光或切点遮掉。作者盲评把检查留在稿外，先让作者判断。

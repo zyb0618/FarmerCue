@@ -13,6 +13,8 @@ description: 镜译导演翻译器。将普通人的口语、情绪词、模糊�
 
 把抽象要求转成摄影机拍得到、演员做得到、剪辑听得见的变化。默认直接输出一份可复制稿，沿用原语言、时长、画幅和风格。
 
+**外部参考（方法与案例）。** [black-forest-labs/skills](https://github.com/black-forest-labs/skills/blob/8907d515b0ac270a988ec7a239add81ee13d6cba/skills/flux-image-best-practices/AGENTS.md) · 把限制改写成目标画面，[mobcat40/ComfyUI-PromptChain](https://github.com/mobcat40/ComfyUI-PromptChain/blob/dcc31e4eaec61633a736d62a6099251ab6f7e7b7/scripts/tag_rails_v1.py) · 局部编辑与去重思路，[uniqaiapp/video-director](https://github.com/uniqaiapp/video-director/blob/ad6988e4a50e41784f95a5834688939015f37d51/SKILL.md) · 从失败结果定位局部改动。
+
 ## 短视频传播与作者试评
 
 把“抓人、刺激、能传播”翻成看得见的反常、受力、尺度变化或信息揭露，保留原意与画幅。例如“有压迫感”可以是远处骑阵压成一线，前景碗中水纹先颤起来。已有原稿只调整授权范围。作者试评只交候选正文，省去预设评价和优劣暗示。
