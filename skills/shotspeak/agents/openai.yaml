@@ -1,4 +1,4 @@
 interface:
   display_name: "镜译 · 总导演"
-  short_description: "先问故事、模型与参考方式，再统筹美术探索、图表、试拍和项目交接"
-  default_prompt: "用 $shotspeak 帮我做一部关于告别的短片，先一起确定拍法和制作条件。"
+  short_description: "给一句灵感或一张图，定拍法、排分镜、写提示词，也能接着改片"
+  default_prompt: "$shotspeak 我第一次用，请介绍能做什么、怎么开始，并给一个示例。"
