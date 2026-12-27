@@ -141,6 +141,27 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(rules[0], rules[1])
         self.assertEqual(rules[0], rules[2])
 
+    def test_storyboard_first_and_two_independent_prompts(self):
+        self.install()
+        cue = "第一帧参考首帧锁定人物和分镜，第二帧硬切到"
+        manual = (ROOT / "ShotSpeak.md").read_text(encoding="utf-8")
+        for name in ("shotspeak", "shotspeak-adapt"):
+            text = (self.skills / name / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(cue, text)
+            self.assertIn("真首帧", text)
+        self.assertIn(cue, manual)
+        self.assertIn("## 专项方法索引", manual)
+        examples = (ROOT / "docs" / "models.md").read_text(encoding="utf-8")
+        section = examples.split("### D　", 1)[1].split("\n## ", 1)[0]
+        prompts = [s[2:] for s in section.splitlines() if s.startswith("> ")]
+        self.assertEqual(len(prompts), 2)
+        for prompt in prompts:
+            self.assertTrue(prompt.startswith(cue))
+            self.assertNotIn("……", prompt)
+            for term in ("从左到右、从上到下", "尾图", "0–2 秒第 1 格", "4–6 秒第 4 格"):
+                self.assertIn(term, prompt)
+            self.assertNotIn("同上", prompt)
+
     def test_check_does_not_create_missing_directories(self):
         self.install("--check", success=False)
         self.assertEqual(list(self.project.iterdir()), [])

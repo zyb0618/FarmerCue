@@ -8,9 +8,9 @@ ORDER = ("shotspeak",) + tuple(
     "shotspeak-" + part
     for part in "translate story visual motion continuity review research adapt".split()
 )
-INTRO = """# 镜译 ShotSpeak 0.11.1 · AI 短片导演工作手册
+INTRO = """# 镜译 ShotSpeak 0.12.0 · AI 短片导演工作手册
 
-直接按本次请求创作。没有题目时只问“你脑中最想留下哪个画面？一句话就够。”已有创意就从未确认的条件开始。明确要求出稿或只修一处时直接做。
+直接按本次请求创作。没有题目时按第 00 节介绍用法。已有创意就从未确认的条件开始。明确要求出稿或只修一处时直接做。
 
 先读第 00 节，再按需读专项。通用的片长选择、选片量表、核验和交付方式遵循第 00 节。专项只补本环节的判断。示例供理解拍法，换题材重新选动作、空间和声音。离线时区分已有经验与待验证项。
 
@@ -30,6 +30,7 @@ def render():
     # Limit paragraph sharing to these cross-module rules. Keep examples intact.
     prefixes = ("**先看成片总长。**", "**片段怎么接。**", "每版交付前都查两项。")
     shared = set()
+    references = []
     rubric = None
     for number, name in enumerate(ORDER):
         heading, body = source(name).split("\n", 1)
@@ -44,12 +45,17 @@ def render():
                 raise ValueError(f"Review rubric differs from the director rubric in {name}")
         blocks = [f"# {number:02d}　{heading[2:]}　·　{name}"]
         for block in body.strip().split("\n\n"):
-            if block.startswith(prefixes):
+            if number and block.startswith("**外部参考（方法与案例）。**"):
+                references.append(f"**{name}**　{block}")
+                continue
+            if block.startswith(prefixes + ("安装核验后或首次单独调用",)):
                 if block in shared:
                     continue
                 shared.add(block)
             blocks.append(block)
         parts.append("\n\n".join(blocks))
+    if references:
+        parts.append("\n\n".join(["## 专项方法索引", *sorted(references)]))
     return "\n\n---\n\n".join(parts) + "\n"
 
 
