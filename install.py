@@ -40,8 +40,12 @@ def directory(path):
 def read_skill(folder):
     directory(folder)
     directory(folder / "agents")
+    files = FILES
+    if folder.name == "shotspeak":
+        directory(folder / "scripts")
+        files += ("scripts/check_delivery.py",)
     result = {}
-    for name in FILES:
+    for name in files:
         path = folder / name
         guard(path)
         if not path.is_file():
@@ -90,7 +94,10 @@ def write_missing(target, package, missing):
                 created.append(parent)
         for name in missing:
             folder = target / name
-            for directory_path in (folder, folder / "agents"):
+            parents = [folder, folder / "agents"]
+            if name == "shotspeak":
+                parents.append(folder / "scripts")
+            for directory_path in parents:
                 directory_path.mkdir()
                 created.append(directory_path)
             for rel, content in package[name].items():
@@ -131,7 +138,7 @@ def main():
     if missing:
         write_missing(target, package, missing)
     print(f"ShotSpeak | {target}")
-    print(f"Verified 9/9 skills (18 files) | installed {len(missing)} | "
+    print(f"Verified 9/9 skills ({sum(map(len, package.values()))} files) | installed {len(missing)} | "
           f"unchanged {len(package) - len(missing)}")
     print("File check only. Check host discovery separately.")
 

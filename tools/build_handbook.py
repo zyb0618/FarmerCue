@@ -8,7 +8,7 @@ ORDER = ("shotspeak",) + tuple(
     "shotspeak-" + part
     for part in "translate story visual motion continuity review research adapt".split()
 )
-INTRO = """# 镜译 ShotSpeak 0.12.0 · AI 短片导演工作手册
+INTRO = """# 镜译 ShotSpeak 0.13.0 · AI 短片导演工作手册
 
 直接按本次请求创作。没有题目时按第 00 节介绍用法。已有创意就从未确认的条件开始。明确要求出稿或只修一处时直接做。
 
@@ -28,7 +28,7 @@ def source(name):
 def render():
     parts = [INTRO]
     # Limit paragraph sharing to these cross-module rules. Keep examples intact.
-    prefixes = ("**先看成片总长。**", "**片段怎么接。**", "每版交付前都查两项。")
+    prefixes = ("**完整视频提示词交付**", "**先看成片总长。**", "**片段怎么接。**", "每版交付前都查两项。")
     shared = set()
     references = []
     rubric = None

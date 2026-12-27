@@ -12,7 +12,7 @@
 
 </div>
 
-**v0.12.0**　[可灵 4.5 分镜板首帧与两段接戏](docs/models.md) · [木兰、郭靖与登科的编导取舍](docs/directing.md) · [短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
+**v0.13.0**　[现场声默认与交付前检查](docs/delivery.md) ·　[可灵 4.5 分镜板首帧与两段接戏](docs/models.md) · [木兰、郭靖与登科的编导取舍](docs/directing.md) · [短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
 
 ### 第一次用镜译
 
@@ -238,4 +238,4 @@ $shotspeak-review 这段尾帧突然暗了，只改光线，动作和构图都�
 
 ---
 
-**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.12.0　/　封面为 AI 生成的故事示意图。
+**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.13.0　/　封面为 AI 生成的故事示意图。

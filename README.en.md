@@ -6,7 +6,7 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
-**v0.12.0** · [Kling 4.5 storyboard-first workflow](docs/models.md) · [Directing lessons from three shorts](docs/directing.md) · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
+**v0.13.0** · [On-location sound by default and delivery checks for Chinese prompts](docs/delivery.md) · [Kling 4.5 storyboard-first workflow](docs/models.md) · [Directing lessons from three shorts](docs/directing.md) · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
 
@@ -104,4 +104,4 @@ ShotSpeak focuses on short scenes and small repairs. It starts from the last usa
 
 Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [sixty-one practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.12.0 · AI-generated cover illustration
+Yibo · ShotSpeak 0.13.0 · AI-generated cover illustration
