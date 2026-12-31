@@ -95,3 +95,9 @@ class Delivery(unittest.TestCase):
         self.check(SAMPLE + "旁白：“多年以后。”", opts=["--allow-narration"])
         self.check(SAMPLE + "旁白配乐。", opts=["--allow-narration"], ok=False)
         self.check(SAMPLE + "旁白响起。", opts=["--allow-music"], ok=False)
+
+    def test_media_and_length(self):
+        sample = SAMPLE.replace("彩铅勾线，逆光透过纸纹。", "粗墨勾甲，马鬃用飞白扫出，山道罩一层淡赭。")
+        self.assertNotIn("1850", self.check(sample, opts=["--seconds", "4"]))
+        self.check(sample.replace("粗墨勾甲，马鬃用飞白扫出，山道罩一层淡赭。", "漂亮。"), ok=False)
+        self.check(sample, opts=["--strict-length"], ok=False)

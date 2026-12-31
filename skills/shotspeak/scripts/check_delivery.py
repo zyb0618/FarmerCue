@@ -45,8 +45,8 @@ def inspect(text, seconds=None, grids=None, *, short=False, silent=False,
         errors.append("正文为空")
     if limit is not None and count > limit:
         errors.append(f"超过指定上限 {limit}")
-    if not short and (limit is None or limit >= 1850) and not 1850 <= count <= 1900:
-        (errors if strict_length else notes).append("偏离完整叙事参考篇幅 1850–1900，按信息量复核")
+    if strict_length and not 1850 <= count <= 1900:
+        errors.append("偏离指定篇幅 1850–1900，按信息量复核")
     body = voice_copy(text)
     if silent and (body != text or re.search(
             r"【(?:声音|音频|音效|声场|声轨)|听见|听到|响起|雨声|脚步声|响声|声响|旁白|独白", text)):
@@ -85,7 +85,7 @@ def inspect(text, seconds=None, grids=None, *, short=False, silent=False,
         people = get("人物|角色|造型")
         space = get("空间|环境|场景|人物|角色")
         sound = get("声音|音频|音效|声场|声轨")
-        if not re.search("线|笔|质感|纹理|材质|色|光|画法|影调", art):
+        if not re.search("线|笔|质感|纹理|材质|色|光|画法|影调|飞白|粗墨|水墨|淡赭|朱红|拓印|水彩|木刻|剪纸", art):
             errors.append("补美术设定和具体画法或光色")
         if not landscape and not re.search("岁|发|眉|眼|脸|身|衣|穿|袖|服|肩|形态|轮廓|毛|外形", people):
             errors.append("补人物造型与识别特征")
