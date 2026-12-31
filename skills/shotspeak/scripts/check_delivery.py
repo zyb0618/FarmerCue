@@ -15,8 +15,8 @@ NEGATIVE = re.compile(
 HEADER = re.compile(r"(?m)^[ \t]*【([^】\n]+)】")
 STAMP = re.compile(r"(?m)^[ \t]*(\d+(?:\.\d+)?)\s*(?:秒|s)?\s*[-–—~～至]\s*(\d+(?:\.\d+)?)\s*(?:秒|s)")
 GRID = re.compile(r"第\s*(\d+)\s*格")
-QUOTE = re.compile(r"「([^」\n]+)」|“([^”\n]+)”")
-SPEECH = re.compile(r"(?:说|喊|问|答|台词|对白|男声|女声|旁白|独白|口令|低语|念|道|叫|耳语|开口)[^。！？\n]{0,24}$")
+QUOTE = re.compile(r"『([^』\n]+)』|「([^」\n]+)」|“([^”\n]+)”")
+SPEECH = re.compile(r"(?:说|喊|问|答|台词|对白|男声|女声|旁白|独白|口令|低语|念|(?<![街通轨隧车跑河味知过])道(?=\s*[：:，,]?\s*$)|叫|耳语|开口)[^。！？\n]{0,24}$")
 
 
 def voice_copy(text):
@@ -37,7 +37,7 @@ def section_parts(text):
 
 
 def inspect(text, seconds=None, grids=None, *, short=False, silent=False,
-            allow_music=False, limit=None, strict_length=False, landscape=False):
+            allow_music=False, allow_narration=False, limit=None, strict_length=False, landscape=False):
     errors = []
     notes = []
     count = len(text)
@@ -51,6 +51,9 @@ def inspect(text, seconds=None, grids=None, *, short=False, silent=False,
     if silent and (body != text or re.search(
             r"【(?:声音|音频|音效|声场|声轨)|听见|听到|响起|雨声|脚步声|响声|声响|旁白|独白", text)):
         errors.append("静音模式仍有发声指令")
+    if not allow_narration:
+        for match in re.finditer("旁白|解说词|解说声", NEGATIVE.sub(lambda m: " " * len(m[0]), body)):
+            errors.append(f"第{body.count(chr(10), 0, match.start())+1}行 旁白线索「{match[0]}」")
     for label, pattern in (("配乐或乐器线索", MUSIC), ("排除式表达", NEGATIVE),
                            ("依赖其他段", re.compile("同上|如上段|参照上一段|沿用上段|接上段|同前一段"))):
         if pattern is MUSIC and allow_music:
@@ -59,6 +62,7 @@ def inspect(text, seconds=None, grids=None, *, short=False, silent=False,
         scan = body
         if pattern is MUSIC:
             scan = NEGATIVE.sub(lambda m: " " * len(m[0]), scan)
+            scan = re.sub(r"战鼓的鼓点", "战鼓的  ", scan)
             # Narrow exception for a visible, localized sound source.
             scan = re.sub(r"画内声源[：:][^。；\n]{0,32}?(钢琴|八音盒|木管|弦乐|鼓点)",
                           lambda m: m[0][:-len(m[1])] + " " * len(m[1]), scan)
@@ -139,11 +143,14 @@ def main():
     sound = p.add_mutually_exclusive_group()
     sound.add_argument("--silent", action="store_true", help="omit sound section requirement")
     sound.add_argument("--allow-music", action="store_true", help="explicitly requested scored generation")
+    p.add_argument("--allow-narration", action="store_true", help="explicitly requested narration")
     length = p.add_mutually_exclusive_group()
     length.add_argument("--limit", type=int, help="hard character ceiling")
     length.add_argument("--strict-length", action="store_true", help="enforce 1850–1900")
     p.add_argument("--deliver", type=Path, help="create a NEW directory with checked copies only")
     args = vars(p.parse_args())
+    if args["silent"] and args["allow_narration"]:
+        p.error("silent conflicts with narration")
     files = args.pop("files")
     dest = args.pop("deliver")
     if args["seconds"] is not None and (not args["seconds"].is_finite() or args["seconds"] <= 0):

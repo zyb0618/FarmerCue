@@ -82,3 +82,16 @@ class Delivery(unittest.TestCase):
         self.check(SAMPLE, opts=["--limit", str(len(SAMPLE)-1)], ok=False)
         self.check(SAMPLE.replace("【人物与空间】", "【环境】"), opts=["--landscape"])
         self.check(SAMPLE.replace("【人物与空间】", "【环境】"), ok=False)
+
+    def test_scene_audio(self):
+        self.check(SAMPLE + "城头战鼓的鼓点从远处传来。")
+        self.check(SAMPLE + "街道上，「配乐渐强」。", ok=False)
+        self.check(SAMPLE + "街道：“配乐渐强”。", ok=False)
+        self.check(SAMPLE + "军师道：『音乐停了。』")
+        self.check(SAMPLE + "城头战鼓的鼓点落下，配乐渐强。", ok=False)
+
+    def test_narration(self):
+        self.check(SAMPLE + "旁白：“多年以后。”", ok=False)
+        self.check(SAMPLE + "旁白：“多年以后。”", opts=["--allow-narration"])
+        self.check(SAMPLE + "旁白配乐。", opts=["--allow-narration"], ok=False)
+        self.check(SAMPLE + "旁白响起。", opts=["--allow-music"], ok=False)
