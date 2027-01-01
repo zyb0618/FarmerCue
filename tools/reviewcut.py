@@ -1,5 +1,6 @@
 """生成离线逐镜审片页。选取与扫描一致的本地视频，点击时间即可定位。"""
 import argparse
+from collections import Counter
 from fractions import Fraction
 from html import escape
 from pathlib import Path
@@ -7,8 +8,9 @@ import subprocess
 import sys
 
 if __package__:
-    from . import cutcheck, shotmarkers
+    from . import continuity, cutcheck, shotmarkers
 else:
+    import continuity
     import cutcheck
     import shotmarkers
 
@@ -24,17 +26,58 @@ def jump(seconds, label):
     return f'<button disabled data-t="{seconds:.6f}">{escape(label)}</button>'
 
 
-def render(name, plan, report):
+def prop_changes(plan, paths):
+    """Match ledgers by clip position, including repeated file names and shot numbers."""
+    counts = Counter(m["clip"] for m in plan["markers"])
+    if len(paths) != len(counts):
+        raise ValueError("请按分镜顺序为每段提供一份 --ledger CSV")
+    state, changes = {}, []
+    for clip, path in enumerate(paths, 1):
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as stream:
+                changes.extend(continuity.inspect_segment(stream, clip, state, shot_count=counts[clip]))
+        except ValueError as error:
+            raise ValueError(f"{path}：{error}") from error
+    return changes
+
+
+def prop_links(plan, changes, rate):
+    markers = {(m["clip"], m["shot"]): m for m in plan["markers"]}
+    links = {}
+    for change in changes:
+        before = change["previous_source"], change["previous_shot"]
+        after = change["source"], change["shot"]
+        # Seek inside each frame so rounding cannot land on the other side of a cut.
+        left = float((markers[before]["end"] - Fraction(1, 2)) / rate)
+        right = float((markers[after]["start"] + Fraction(1, 2)) / rate)
+        label = (f"{change['actor']} {change['prop']} {change['field']} "
+                 f"{change['previous']}→{change['current']}")
+        links.setdefault(after, []).append(
+            f'<div><strong>{escape(label)}</strong><br>'
+            + jump(left, f"{before[0]}.{before[1]} 尾帧")
+            + jump(right, f"{after[0]}.{after[1]} 首帧") + '</div>'
+        )
+    return links
+
+
+def render(name, plan, report, changes=None):
     rate = Fraction(plan["fps"])
     rows = []
     cues = report["review"]
+    props = prop_links(plan, changes, rate) if changes else {}
+    summary = ""
+    if changes is not None:
+        hint = "请对照上次记录的尾帧与本镜首帧。" if changes else ""
+        summary = f"<p>道具记录有 {len(changes)} 项变化。{hint}</p>"
     for mark in plan["markers"]:
         start, end = float(mark["start"] / rate), float(mark["end"] / rate)
         labels = [jump(max(start, c["start"]), f'{KINDS[c["kind"]]} {max(start, c["start"]):.2f}s')
                   for c in cues if overlaps(c, start, end)]
+        labels.extend(props.get((mark["clip"], mark["shot"]), []))
+        review_cell = " ".join(labels) or '<span class="empty">—</span>'
         rows.append(f'<tr><td>{mark["clip"]}.{mark["shot"]} · {escape(mark["source"])}</td>'
                     f'<td>{jump(start, f"{start:.2f}s")}</td>'
-                    f'<td>{escape(mark["title"])}</td><td>{" ".join(labels) or "—"}</td></tr>')
+                    f'<td>{escape(mark["title"])}</td><td>{review_cell}</td></tr>')
     end = float(plan["frames"] / rate)
     extras = [jump(max(end, c["start"]), KINDS[c["kind"]] + " · 分镜之后")
               for c in cues if c["start"] >= end or (c["end"] is not None and c["end"] > end)]
@@ -47,15 +90,24 @@ def render(name, plan, report):
 <title>镜译 · 逐镜审片</title>
 <style>
 body{{font:16px/1.65 system-ui;margin:3vw auto;max-width:1060px;padding:0 16px;color:#203c39;background:#faf8f1}}
-h1{{font: bold 2rem serif}} strong{{color:#983e20}} video{{width:100%;max-height:44vh;background:#122621}}
+h1{{font: bold 2rem serif}} strong{{color:#983e20}} video{{width:100%;max-height:44vh;background:#122621;position:sticky;top:0;z-index:1}}
 table{{width:100%;border-collapse:collapse}}th,td{{text-align:left;border-bottom:1px solid #c3ccc4;padding:9px 5px;overflow-wrap:anywhere}}
 button{{font-size:.94rem;cursor:pointer;background:#20574e;color:white;padding:7px;border:0;border-radius:5px;margin:2px}}
 button:disabled{{background:#dce6df;color:#284840;cursor:default}}td:last-child button{{border-left:4px solid #c87538}}
-tr:focus-within{{background:#f8e8d1}}@media print{{video,input,label{{display:none}}}}
+tr:focus-within{{background:#f8e8d1}}button{{white-space:nowrap;scroll-margin-top:45vh}}
+td div{{margin:6px 0}}
+@media screen and (max-width:640px){{
+  table,tbody{{display:block}}thead{{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+  tr{{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #c3ccc4;padding:8px 0}}
+  td{{border:0;padding:1px 5px}}td:nth-child(n+3){{grid-column:1/-1}}td:first-child{{font-weight:bold}}
+  .empty{{display:none}}button{{min-height:42px;padding:8px 12px}}
+}}
+@media print{{video,input,label{{display:none}}}}
 </style>
 <main><h1>镜译 · 逐镜审片</h1>
 <p>{escape(name)}　计划 {end:.3f}s　实测 {length}　画幅 {escape(report["aspect"])}　{escape(plan["fps"])} fps</p>
-<p><strong>{errors}</strong>　共 {len(cues)} 处待复核。停帧、黑场或静音可能是刻意安排。</p>
+<p><strong>{errors}</strong>　音画扫描有 {len(cues)} 处待复核。停帧、黑场或静音可能是刻意安排。</p>
+{summary}
 <label>选择同一成片以启用定位 <input type="file" accept="video/*"></label>
 <p id="status" role="status">仅在本机读取。分镜内容已写入此页。</p>
 <video controls playsinline></video>
@@ -84,6 +136,7 @@ def main():
     parser.add_argument("file", type=Path)
     parser.add_argument("scripts", type=Path, nargs="+")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--ledger", type=Path, action="append", help="每段一份道具 CSV，按分镜顺序重复传入")
     parser.add_argument("--aspect", help="例如 16:9")
     parser.add_argument("--audio", choices=["any", "none", "required"], default="any")
     args = parser.parse_args()
@@ -96,10 +149,11 @@ def main():
             raise ValueError("无法获取帧率")
         clips = [(p.name, p.read_text(encoding="utf-8-sig")) for p in args.scripts]
         plan = shotmarkers.timeline(clips, fps)
+        changes = prop_changes(plan, args.ledger) if args.ledger else None
         report = cutcheck.inspect(info, seconds=plan["frames"] / Fraction(fps),
                                   aspect=args.aspect, audio=args.audio)
         report["review"] = cutcheck.scan(args.file, info, report)
-        page = render(args.file.name, plan, report)
+        page = render(args.file.name, plan, report, changes)
         with args.output.open("x", encoding="utf-8") as out:
             out.write(page)
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
