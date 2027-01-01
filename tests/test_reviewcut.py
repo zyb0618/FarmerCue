@@ -3,6 +3,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
 from tools import reviewcut as review
@@ -14,6 +15,45 @@ class Review(unittest.TestCase):
         self.assertFalse(review.overlaps(cue, 0, 1))
         self.assertTrue(review.overlaps(cue, 1, 2))
         self.assertFalse(review.overlaps(cue, 2, 3))
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_black_frames_at_both_cuts_only_flag_middle_shot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            movie = Path(folder) / "cut.mp4"
+            # Frames [14, 19) are black. FFmpeg logs 0.583333 and 0.791667.
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "testsrc2=size=160x90:rate=24:d=1,"
+                            "drawbox=color=black:t=fill:enable='between(n,14,18)'",
+                            "-c:v", "mpeg4", str(movie)], check=True, timeout=20)
+            info = review.cutcheck.probe(movie)
+            report = review.cutcheck.inspect(info)
+            report["review"] = review.cutcheck.scan(movie, info, report)
+            plan = review.shotmarkers.timeline([("A", "0-0.58秒 前\n0.58-0.79秒 中\n0.79-1秒 后")], 24)
+            page = review.render("cut.mp4", plan, report)
+            rows = page.split("<tbody>")[1].split("</tbody>")[0].split("<tr>")[1:]
+            self.assertEqual(["黑场" in row for row in rows], [False, True, False])
+
+    def test_rounded_freeze_end_and_subframe_audio(self):
+        plan = review.shotmarkers.timeline([("A", "0-0.58秒 前\n0.58-0.79秒 中")], 24)
+        report = dict(review=[dict(kind="freeze", start=0.583333, end=0.791667),
+                              dict(kind="silence", start=0.583333, end=0.7),
+                              dict(kind="black", start=13 / 24, end=15 / 24)],
+                      duration=19 / 24, errors=[], aspect="16/9")
+        page = review.render("cut.mp4", plan, report)
+        self.assertNotIn("停帧 · 分镜之后", page)
+        self.assertEqual(page.count(">停帧 "), 1)
+        self.assertEqual(page.count(">静音 "), 2)
+        self.assertEqual(page.count(">黑场 "), 2)
+        self.assertEqual(report["review"][0]["start"], 0.583333)
+
+    def test_fractional_rate_only_restores_matching_frame_times(self):
+        rate = Fraction(30000, 1001)
+        cue = dict(kind="freeze", start=0.0333667, end=None)
+        aligned = review.align_video_cue(cue, rate)
+        self.assertEqual(aligned["start"], float(1 / rate))
+        self.assertIsNone(aligned["end"])
+        off_grid = dict(kind="black", start=0.033367, end=0.12)
+        self.assertEqual(review.align_video_cue(off_grid, rate), off_grid)
 
     def test_cross_cut_and_script_escaping(self):
         plan = review.shotmarkers.timeline([("甲&乙", "0-1秒 </td><script>BAD\n1-2秒 切")], 24)

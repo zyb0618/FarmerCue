@@ -22,6 +22,20 @@ def overlaps(cue, start, end):
     return (cue["start"] < end and (cue["end"] is None or cue["end"] > start))
 
 
+def align_video_cue(cue, rate):
+    """Undo FFmpeg's six-significant-digit rounding only at matching frame times."""
+    if cue["kind"] not in ("black", "freeze"):
+        return cue
+
+    def align(seconds):
+        if seconds is None:
+            return None
+        frame_time = float(round(seconds * rate) / rate)
+        return frame_time if float(f"{frame_time:.6g}") == seconds else seconds
+
+    return dict(cue, start=align(cue["start"]), end=align(cue["end"]))
+
+
 def jump(seconds, label):
     return f'<button disabled data-t="{seconds:.6f}">{escape(label)}</button>'
 
@@ -63,7 +77,7 @@ def prop_links(plan, changes, rate):
 def render(name, plan, report, changes=None):
     rate = Fraction(plan["fps"])
     rows = []
-    cues = report["review"]
+    cues = [align_video_cue(cue, rate) for cue in report["review"]]
     props = prop_links(plan, changes, rate) if changes else {}
     summary = ""
     if changes is not None:
