@@ -1,10 +1,45 @@
+<div align="center">
+
 # ShotSpeak · 镜译
 
+**Turn a rough idea into a scene an actor and camera operator can follow.**
+
+One director and eight specialist skills for AI short films.
+
+[Install](INSTALL.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md) · [中文](README.md)
+
+</div>
+
+## Water Margin
+
+<a href="https://www.douyin.com/video/7724646028121087066"><picture>
+  <source media="(max-width: 640px)" srcset="assets/water-margin/yan-qing-mobile.webp" />
+  <img alt="Watch Yan Qing on Douyin. He faces Ren Yuan in the ring, then straightens the flower in his hair." src="assets/water-margin/yan-qing.webp" width="100%" />
+</picture></a>
+
+<a href="https://www.douyin.com/video/7725318778208722633"><picture>
+  <source media="(max-width: 640px)" srcset="assets/water-margin/zhang-shun-mobile.webp" />
+  <img alt="Watch Zhang Shun on Douyin. He holds Li Kui at bay with a pole, then dodges a punch underwater." src="assets/water-margin/zhang-shun.webp" width="100%" />
+</picture></a>
+
+**Watch on Douyin**　[Yan Qing in the Ring ↗](https://www.douyin.com/video/7724646028121087066) · [Zhang Shun Takes Li Kui Underwater ↗](https://www.douyin.com/video/7725318778208722633)
+
+<details>
+<summary>Shot notes · A flower and a raised eyebrow</summary>
+
+**Yan Qing.** Stay wide enough to see both wrestlers’ feet. After the throw, all we need is a close-up of the hand that just toppled Ren Yuan. Try this ending in ShotSpeak.
+
+> Give Yan Qing five seconds after the throw. As Ren Yuan hits the boards, Yan Qing steadies himself. Wait for the boards to settle before cutting in. Yan Qing straightens the flower in his hair. A petal trembles as his fingers fall away. Keep the crowd cheering offscreen.
+
+**Zhang Shun.** A raised eyebrow gives away who expects to win, even before the fight moves into the river. Try carrying the action across the waterline.
+
+> Plan three shots. On deck, Li Kui closes in from screen left. On the right, Zhang Shun meets his gaze and raises an eyebrow. Follow them into the river at water level until spray fills the frame. Cut underwater. A fist still coming from the left skims Zhang Shun’s face, trailing bubbles. Muffle the shouts from the bank the instant we go under.
+
+These exercises draw on the finished shorts. ShotSpeak plans the shots and writes prompts for a separate video generator.
+
+</details>
+
 [Third-party methods, pinned sources and licenses](SOURCES.md)
-
-**Turn a rough idea into a scene an actor and camera operator can follow.** One director and eight specialist skills for AI short films.
-
-[中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
 [Find a freeze at 0:05 in a six-second clip](examples/review/README.md) · Offline shot review with Python and FFmpeg. No API key required.
 
@@ -106,4 +141,4 @@ ShotSpeak focuses on short scenes and small repairs. It starts from the last usa
 
 Explore [a 15-second scene](docs/handbook.md), [a 45-second story in three parts](docs/field-notes.md), [the interview and SVG plans](docs/preproduction.md), [model-specific rewrites](docs/models.md), [eight lessons from revisions](docs/lessons.md), or [sixty-one practice prompts](docs/checks.md). These examples are written in Chinese.
 
-Yibo · ShotSpeak 0.13.0 · AI-generated cover illustration
+Yibo · ShotSpeak 0.13.0 · AI-generated Water Margin shorts and bus stop illustration

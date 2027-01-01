@@ -2,15 +2,48 @@
 
 # 镜译 · ShotSpeak
 
-[外部技能引用、具体文件与许可](SOURCES.md)
-
 **把一句大白话，变成一场拍得出来的戏。**
 
-中文 AI 短片导演技能包　·　1 位总导演　/　8 项专项技能　/　纯文本
+中文 AI 短片导演技能包　·　1 位总导演与 8 项专项技能
 
-[让 AI 自动安装](INSTALL.md)　 ·　 [单文件版](ShotSpeak.md)　 ·　 [如何使用](#如何使用)　 ·　 [实战案例](#实战案例)　 ·　 [English](README.en.md)
+[让 AI 自动安装](INSTALL.md) · [单文件版](ShotSpeak.md) · [如何使用](#如何使用) · [实战案例](#实战案例) · [English](README.en.md)
 
 </div>
+
+## 绘卷水浒传
+
+<a href="https://www.douyin.com/video/7724646028121087066"><picture>
+  <source media="(max-width: 640px)" srcset="assets/water-margin/yan-qing-mobile.webp" />
+  <img alt="燕青 · 相扑擂。擂台上，燕青与任原对峙。收招后，燕青抬手扶正鬓边的花。点击在抖音看正片。" src="assets/water-margin/yan-qing.webp" width="100%" />
+</picture></a>
+
+<a href="https://www.douyin.com/video/7725318778208722633"><picture>
+  <source media="(max-width: 640px)" srcset="assets/water-margin/zhang-shun-mobile.webp" />
+  <img alt="张顺 · 水下擒李逵。张顺横篙拦住李逵，入水后迎着气泡逼近。点击在抖音看正片。" src="assets/water-margin/zhang-shun.webp" width="100%" />
+</picture></a>
+
+**抖音正片**　[燕青 · 相扑擂 ↗](https://www.douyin.com/video/7724646028121087066)　[张顺 · 水下擒李逵 ↗](https://www.douyin.com/video/7725318778208722633)
+
+<details>
+<summary>镜头手记　燕青的花，张顺的眉</summary>
+
+**燕青收招，镜头多留一拍。** 擂台上要看清两个人的脚，摔完了却只看燕青的手。刚才这只手能掀翻任原，现在只轻轻碰一下鬓边的花。
+
+把这段交给镜译，试拍一个收尾。
+
+> 给燕青设计一个五秒的收尾。任原摔在台板上，燕青站稳。等台板的震动停了，再切近景。燕青抬手扶正鬓边的花，指尖离开，花瓣还颤了一下。留着台下的喝彩声。
+
+**张顺挑眉，先让观众看见他的把握。** 李逵的拳头还没到，张顺已经知道接下来要把人带到哪儿。入水前给他一个近景，入水后让拳头和气泡交代两人隔得多近。
+
+换一个机位，试试水面上下怎么接。
+
+> 把张顺和李逵的交锋拆成三个镜头。船上，李逵从画左逼近，画右的张顺看着他，挑了一下眉。贴着水面跟住两人落水，让浪花盖满画面。切到水下，拳头仍从左边打来，擦过张顺的脸，带起一串气泡。入水那一刻，岸上的喊声突然闷下去。
+
+两段都是从成片拆出的练习。镜译负责分镜和提示词，画面由视频工具生成。
+
+</details>
+
+[外部技能引用、具体文件与许可](SOURCES.md)
 
 [试试 6 秒审片示例](examples/review/README.md) · 找出第 5 秒的黑场和停帧，对照原分镜跳转复核。使用本地 Python 和 FFmpeg，无需 API 密钥。
 
@@ -240,4 +273,4 @@ $shotspeak-review 这段尾帧突然暗了，只改光线，动作和构图都�
 
 ---
 
-**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.13.0　/　封面为 AI 生成的故事示意图。
+**Yibo · 从一帧到一部短片**　/　ShotSpeak 0.13.0　/　《绘卷水浒传》为 AI 短片，雨天车站为 AI 生成的故事示意图。
