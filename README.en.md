@@ -12,15 +12,9 @@ One director and eight specialist skills for AI short films.
 
 ## Water Margin
 
-<a href="https://www.douyin.com/video/7724646028121087066"><picture>
-  <source media="(max-width: 640px)" srcset="assets/water-margin/yan-qing-mobile.webp" />
-  <img alt="Watch Yan Qing on Douyin. He faces Ren Yuan in the ring, then straightens the flower in his hair." src="assets/water-margin/yan-qing.webp" width="100%" />
-</picture></a>
+<p><a href="https://www.douyin.com/video/7724646028121087066"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/zyb0618/FarmerCue/main/assets/water-margin/yan-qing-mobile.webp" /><img alt="Watch Yan Qing on Douyin. He faces Ren Yuan in the ring, then straightens the flower in his hair." src="assets/water-margin/yan-qing.webp" width="100%" /></picture></a></p>
 
-<a href="https://www.douyin.com/video/7725318778208722633"><picture>
-  <source media="(max-width: 640px)" srcset="assets/water-margin/zhang-shun-mobile.webp" />
-  <img alt="Watch Zhang Shun on Douyin. He holds Li Kui at bay with a pole, then dodges a punch underwater." src="assets/water-margin/zhang-shun.webp" width="100%" />
-</picture></a>
+<p><a href="https://www.douyin.com/video/7725318778208722633"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/zyb0618/FarmerCue/main/assets/water-margin/zhang-shun-mobile.webp" /><img alt="Watch Zhang Shun on Douyin. He holds Li Kui at bay with a pole, then dodges a punch underwater." src="assets/water-margin/zhang-shun.webp" width="100%" /></picture></a></p>
 
 **Watch on Douyin**　[Yan Qing in the Ring ↗](https://www.douyin.com/video/7724646028121087066) · [Zhang Shun Takes Li Kui Underwater ↗](https://www.douyin.com/video/7725318778208722633)
 

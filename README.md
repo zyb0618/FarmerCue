@@ -12,15 +12,9 @@
 
 ## 绘卷水浒传
 
-<a href="https://www.douyin.com/video/7724646028121087066"><picture>
-  <source media="(max-width: 640px)" srcset="assets/water-margin/yan-qing-mobile.webp" />
-  <img alt="燕青 · 相扑擂。擂台上，燕青与任原对峙。收招后，燕青抬手扶正鬓边的花。点击在抖音看正片。" src="assets/water-margin/yan-qing.webp" width="100%" />
-</picture></a>
+<p><a href="https://www.douyin.com/video/7724646028121087066"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/zyb0618/FarmerCue/main/assets/water-margin/yan-qing-mobile.webp" /><img alt="燕青 · 相扑擂。擂台上，燕青与任原对峙。收招后，燕青抬手扶正鬓边的花。点击在抖音看正片。" src="assets/water-margin/yan-qing.webp" width="100%" /></picture></a></p>
 
-<a href="https://www.douyin.com/video/7725318778208722633"><picture>
-  <source media="(max-width: 640px)" srcset="assets/water-margin/zhang-shun-mobile.webp" />
-  <img alt="张顺 · 水下擒李逵。张顺横篙拦住李逵，入水后迎着气泡逼近。点击在抖音看正片。" src="assets/water-margin/zhang-shun.webp" width="100%" />
-</picture></a>
+<p><a href="https://www.douyin.com/video/7725318778208722633"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/zyb0618/FarmerCue/main/assets/water-margin/zhang-shun-mobile.webp" /><img alt="张顺 · 水下擒李逵。张顺横篙拦住李逵，入水后迎着气泡逼近。点击在抖音看正片。" src="assets/water-margin/zhang-shun.webp" width="100%" /></picture></a></p>
 
 **抖音正片**　[燕青 · 相扑擂 ↗](https://www.douyin.com/video/7724646028121087066)　[张顺 · 水下擒李逵 ↗](https://www.douyin.com/video/7725318778208722633)
 
