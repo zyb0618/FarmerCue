@@ -13,7 +13,15 @@ FIELDS = "镜号,人物,道具,手,数量,主动变化".split(",")
 
 
 def check(lines):
-    reader = csv.DictReader(lines)
+    """Reject incomplete CSVs instead of silently accepting a truncated final row."""
+    try:
+        return _check(lines)
+    except csv.Error as error:
+        raise ValueError(f"分镜 CSV 格式错误：{error}") from error
+
+
+def _check(lines):
+    reader = csv.DictReader(lines, strict=True)
     if reader.fieldnames != FIELDS:
         raise ValueError("表头应为 " + ",".join(FIELDS))
     state, seen, warnings = {}, set(), []
@@ -29,6 +37,8 @@ def check(lines):
             raise ValueError(f"镜{shot} 数量需为非负整数")
         if hand not in ("", "左", "右", "双", "无"):
             raise ValueError(f"镜{shot} 手应填左、右、双、无或留空")
+        if count and int(count) == 0 and hand in ("左", "右", "双"):
+            raise ValueError(f"第{reader.line_num}行 镜{shot} {actor} {prop}数量为零却指定持有手")
         for field, value in (("手", hand), ("数量", int(count) if count else "")):
             item = (actor, prop, field)
             if reset == "是":
