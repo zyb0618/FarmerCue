@@ -18,10 +18,16 @@ INTRO = """# 镜译 ShotSpeak 0.13.0 · AI 短片导演工作手册
 
 
 def source(name):
-    raw = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-    _, metadata, body = raw.split("---\n", 2)
+    raw = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8-sig")
+    opening, _, remainder = raw.partition("\n")
+    metadata, closing, body = remainder.partition("\n---\n")
+    if opening != "---" or not closing:
+        raise ValueError(f"Invalid front matter in {name}")
     if f"name: {name}" not in metadata.splitlines():
         raise ValueError(f"Unexpected module name in {name}")
+    heading, _, content = body.strip().partition("\n")
+    if not heading.startswith("# ") or not heading[2:].strip() or not content.strip():
+        raise ValueError(f"Expected a title and content in {name}")
     return body.strip()
 
 
