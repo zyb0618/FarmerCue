@@ -58,3 +58,38 @@ class LedgerTests(unittest.TestCase):
             run = subprocess.run([*cmd, str(paths[0]) + ".missing"], capture_output=True, timeout=5)
             self.assertEqual(run.returncode, 2)
             self.assertEqual(run.stdout, b"")
+
+    def test_invalid_segment_cannot_hide_a_change_on_retry(self):
+        state = {}
+        c.inspect_segment(ledger("01,秦明,狼牙棒,右,1,"), "A", state)
+        rejected = ledger("01,秦明,狼牙棒,左,2,", "02,花荣,弓,左,两,")
+        with self.assertRaises(ValueError):
+            c.inspect_segment(rejected, "B", state)
+
+        issues = c.inspect_segment(ledger("01,秦明,狼牙棒,左,2,"), "B-fixed", state)
+        self.assertEqual(
+            [(i["previous_source"], i["field"], i["previous"], i["current"]) for i in issues],
+            [("A", "手", "右", "左"), ("A", "数量", 1, 2)],
+        )
+        self.assertEqual(c.inspect_segment(ledger("01,秦明,狼牙棒,左,2,"), "C", state), [])
+
+    def test_aborted_read_discards_resets_and_new_props(self):
+        def interrupted():
+            yield ",".join(c.FIELDS)
+            yield "01,秦明,狼牙棒,,,是"
+            yield "02,花荣,弓,左,1,"
+            raise OSError("source unavailable")
+
+        state = {}
+        c.inspect_segment(ledger("01,秦明,狼牙棒,右,1,"), "A", state)
+        original = state.copy()
+        with self.assertRaises(OSError):
+            c.inspect_segment(interrupted(), "B", state)
+        self.assertEqual(state, original)
+
+    def test_valid_resets_preserve_unrelated_history(self):
+        state = {}
+        c.inspect_segment(ledger("01,甲,刀,左,1,", "01,乙,弓,右,1,"), "A", state)
+        c.inspect_segment(ledger("01,甲,刀,,,手"), "B", state)
+        issues = c.inspect_segment(ledger("01,甲,刀,右,2,", "01,乙,弓,左,1,"), "C", state)
+        self.assertEqual([(i["actor"], i["field"]) for i in issues], [("甲", "数量"), ("乙", "手")])

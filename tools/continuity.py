@@ -43,21 +43,25 @@ def records(lines):
 
 
 def inspect_segment(lines, source, state):
+    """Commit a segment only after all rows validate, so callers can safely retry."""
+    pending = state.copy()
     changes = []
     for shot, actor, prop, reset, values in records(lines):
         for field, value in values.items():
             item = (actor, prop, field)
             if reset in ("是", field):
-                state.pop(item, None)
+                pending.pop(item, None)
             if value == "":
                 continue
-            if item in state:
-                origin, prev, old = state[item]
+            if item in pending:
+                origin, prev, old = pending[item]
                 if old != value:
                     changes.append(dict(actor=actor, prop=prop, field=field,
                                         previous_source=origin, previous_shot=prev, previous=old,
                                         source=source, shot=shot, current=value))
-            state[item] = (source, shot, value)
+            pending[item] = (source, shot, value)
+    state.clear()
+    state.update(pending)
     return changes
 
 
