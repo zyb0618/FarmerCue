@@ -18,10 +18,16 @@ INTRO = """# 镜译 ShotSpeak 0.13.0 · AI 短片导演工作手册
 
 
 def source(name):
-    raw = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-    _, metadata, body = raw.split("---\n", 2)
+    raw = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8-sig")
+    opening, _, remainder = raw.partition("\n")
+    metadata, closing, body = remainder.partition("\n---\n")
+    if opening != "---" or not closing:
+        raise ValueError(f"Invalid front matter in {name}")
     if f"name: {name}" not in metadata.splitlines():
         raise ValueError(f"Unexpected module name in {name}")
+    heading, _, content = body.strip().partition("\n")
+    if not heading.startswith("# ") or not heading[2:].strip() or not content.strip():
+        raise ValueError(f"Expected a title and content in {name}")
     return body.strip()
 
 
@@ -34,9 +40,15 @@ def render():
     rubric = None
     for number, name in enumerate(ORDER):
         heading, body = source(name).split("\n", 1)
-        if "### 45 秒选片评分 " in body:
-            start = body.index("### 45 秒选片评分 ")
-            end = body.index("\n\n## ", start)
+        marker = "### 45 秒选片评分 "
+        count = sum(line.startswith(marker) for line in body.splitlines())
+        if name in ("shotspeak", "shotspeak-review") and count != 1:
+            raise ValueError(f"Expected exactly one review rubric in {name}")
+        if count:
+            start = 0 if body.startswith(marker) else body.index("\n" + marker) + 1
+            end = body.find("\n\n## ", start)
+            if end == -1:
+                end = len(body)
             if number == 0:
                 rubric = body[start:end]
             elif body[start:end] == rubric:
