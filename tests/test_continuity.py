@@ -35,3 +35,26 @@ class LedgerTests(unittest.TestCase):
                                      capture_output=True, timeout=5)
                 self.assertEqual(run.returncode, code, run.stderr)
                 self.assertNotIn(b"Traceback", run.stderr)
+
+    def test_planned_hand_change_does_not_hide_inventory_change(self):
+        for middle in ["2,甲,刀,左,,手", "2,甲,刀,左,1,手"]:
+            result = c.check(ledger("1,甲,刀,右,1,", middle, "3,甲,刀,左,2,"))
+            self.assertEqual(len(result), 1)
+            self.assertIn("数量 1→2", result[0])
+        self.assertEqual(c.check(ledger("1,甲,刀,右,1,", "2,甲,刀,左,2,是")), [])
+
+    def test_restart_shot_numbers_across_files_and_keep_source(self):
+        import json
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder) / (name + ".csv") for name in ("上", "下")]
+            for path, hand in zip(paths, ("右", "左")):
+                path.write_text(ledger(f"01,甲,刀,{hand},1,").read(), encoding="utf-8")
+            cmd = [sys.executable, c.__file__, "--json", *paths]
+            run = subprocess.run(cmd, capture_output=True, timeout=5)
+            self.assertEqual(run.returncode, 1, run.stderr)
+            change, = json.loads(run.stdout)
+            self.assertEqual((change["previous_source"], change["source"]), tuple(map(str, paths)))
+            self.assertEqual((change["previous"], change["current"]), ("右", "左"))
+            run = subprocess.run([*cmd, str(paths[0]) + ".missing"], capture_output=True, timeout=5)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(run.stdout, b"")
