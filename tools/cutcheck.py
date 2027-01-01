@@ -83,16 +83,65 @@ def inspect(info, *, seconds=None, aspect=None, audio="any"):
                 audio_tracks=audio_count, errors=errors)
 
 
+def intervals(log, duration):
+    """Extract only filter messages. Keep an unfinished freeze visible at EOF."""
+    import re
+    number = r"(-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)"
+    events, opened = [], {}
+
+    def add(kind, start, stop):
+        if stop is not None and stop < start:
+            return
+        events.append({"kind": kind, "start": max(0.0, start), "end": stop})
+
+    for line in log.splitlines():
+        if not line.startswith(("[blackdetect @", "[freezedetect @", "[silencedetect @")):
+            continue
+        pair = re.search(r"black_start:\s*" + number + r"\s+black_end:\s*" + number, line)
+        if pair:
+            add("black", float(pair[1]), float(pair[2]))
+            continue
+        mark = re.search(r"(silence|freeze)_(start|end):\s*" + number, line)
+        if mark:
+            kind, edge, timestamp = mark.groups()
+            if edge == "start":
+                opened[kind] = float(timestamp)
+            elif kind in opened:
+                add(kind, opened.pop(kind), float(timestamp))
+    for kind, start in opened.items():
+        add(kind, start, duration)
+    return sorted(events, key=lambda item: (item["start"], item["kind"]))
+
+
+def scan(path, info, report):
+    """Analyze the selected picture track and the first audio track in one pass."""
+    video = video_stream(info)
+    command = ["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-v", "info",
+               "-xerror", "-protocol_whitelist", "file", "-i", str(path.resolve()),
+               "-map", f"0:{video['index']}", "-vf",
+               "blackdetect=d=0.10,freezedetect=n=-50dB:d=0.50"]
+    if report["audio_tracks"]:
+        command.extend(["-map", "0:a:0", "-af", "silencedetect=n=-50dB:d=0.5"])
+    result = subprocess.run(command + ["-f", "null", "-"], stdout=subprocess.DEVNULL,
+                            stderr=subprocess.PIPE, encoding="utf-8", errors="replace", timeout=300)
+    if result.returncode:
+        raise ValueError("无法解码成片：" + result.stderr[-600:])
+    return intervals(result.stderr, report["duration"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--seconds")
     parser.add_argument("--aspect")
     parser.add_argument("--audio", choices=["none", "required", "any"], default="any")
+    parser.add_argument("--scan", action="store_true", help="用 FFmpeg 标出黑场、停帧与静音供复核")
     args = parser.parse_args()
     try:
         info = probe(args.file)
         report = inspect(info, seconds=args.seconds, aspect=args.aspect, audio=args.audio)
+        if args.scan:
+            report["review"] = scan(args.file, info, report)
     except (OSError, subprocess.TimeoutExpired, ValueError) as error:
         print(error, file=sys.stderr)
         return 2

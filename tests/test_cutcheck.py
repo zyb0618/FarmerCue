@@ -59,3 +59,32 @@ class LocalFile(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)["fps"], "24")
             self.assertEqual(path.read_bytes(), before)
+
+    def test_real_freeze_silence_and_black_are_review_cues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "黑场.mkv"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "color=black:size=160x90:rate=10:duration=1", "-f", "lavfi",
+                            "-i", "anullsrc=channel_layout=mono:sample_rate=8000:d=1",
+                            "-c:v", "ffv1", "-c:a", "pcm_s16le", str(path)], check=True, timeout=20)
+            run = subprocess.run([sys.executable, cut.__file__, str(path), "--scan"],
+                                 capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            cues = json.loads(run.stdout)["review"]
+            self.assertEqual({c["kind"] for c in cues}, {"black", "freeze", "silence"})
+            for c in cues:
+                self.assertEqual(c["start"], 0)
+                self.assertGreaterEqual(c["end"], 0.89)
+
+
+class FilterMessages(unittest.TestCase):
+    def test_overlapping_events_and_open_ends(self):
+        log = """title: silence_start: 99
+[freezedetect @ 0x0] lavfi.freezedetect.freeze_start: 1.25
+[silencedetect @ 0x1] silence_start: 1.5
+[blackdetect @ 0x2] black_start:2 black_end:2.5 black_duration:0.5
+[freezedetect @ 0x0] lavfi.freezedetect.freeze_end: 3
+"""
+        reports = cut.intervals(log, None)
+        self.assertEqual([r["end"] for r in reports], [3, None, 2.5])
+        self.assertEqual(cut.intervals(log, 4)[1]["end"], 4)
