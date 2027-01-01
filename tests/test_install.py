@@ -29,6 +29,37 @@ class InstallTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode == 0, success, result)
 
+    def test_invalid_checker_blocks_install_before_any_writes(self):
+        checkout = self.project / "source"
+        shutil.copytree(ROOT / "skills", checkout / "skills")
+        shutil.copyfile(ROOT / "install.py", checkout / "install.py")
+        script = checkout / "skills/shotspeak/scripts/check_delivery.py"
+        for broken in (b"", b"# empty\n", b"def inspect(", b"return 1", b"\xff"):
+            with self.subTest(source=broken):
+                script.write_bytes(broken)
+                result = subprocess.run(
+                    [sys.executable, str(checkout / "install.py"), "--agent", "codex"],
+                    cwd=self.project, capture_output=True, timeout=30,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(b"check_delivery.py", result.stderr)
+                self.assertNotIn(b"Traceback", result.stderr)
+                self.assertFalse(self.skills.parent.exists())
+
+    def test_checker_validation_does_not_execute_source(self):
+        checkout = self.project / "source"
+        shutil.copytree(ROOT / "skills", checkout / "skills")
+        shutil.copyfile(ROOT / "install.py", checkout / "install.py")
+        script = checkout / "skills/shotspeak/scripts/check_delivery.py"
+        with script.open("ab") as output:
+            output.write(b"\nraise RuntimeError('must not run during install')\n")
+        subprocess.run(
+            [sys.executable, str(checkout / "install.py"), "--agent", "codex"],
+            cwd=self.project, capture_output=True, timeout=30, check=True,
+        )
+        installed = self.skills / "shotspeak/scripts/check_delivery.py"
+        self.assertEqual(installed.read_bytes(), script.read_bytes())
+
     def test_project_path_and_host_layouts(self):
         self.assertEqual(len(SKILLS), 9)
         for agent, folder in (

@@ -1,6 +1,7 @@
 """Install ShotSpeak into one existing project. Python 3.9+, no network or packages."""
 
 import argparse
+import ast
 import sys
 from pathlib import Path
 
@@ -54,11 +55,26 @@ def read_skill(folder):
     return result
 
 
+def validate_checker(content):
+    # Compile without executing the downloaded module or creating bytecode files.
+    filename = "scripts/check_delivery.py"
+    try:
+        tree = ast.parse(content.decode("utf-8-sig"), filename)
+        compile(tree, filename, "exec")
+    except (SyntaxError, ValueError) as exc:
+        raise ValueError(f"Invalid {filename}: {exc}") from exc
+    functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
+    if not {"inspect", "main"}.issubset(functions):
+        raise ValueError(f"Missing required functions in {filename}")
+
+
 def load_package():
     directory(SOURCE)
     package = {}
     for name in NAMES:
         data = read_skill(SOURCE / name)
+        if name == "shotspeak":
+            validate_checker(data["scripts/check_delivery.py"])
         lines = data["SKILL.md"].decode("utf-8-sig").splitlines()
         if (len(lines) < 5 or lines[0] != "---" or lines[1] != f"name: {name}"
                 or not lines[2].startswith("description: ") or lines[3] != "---"):
