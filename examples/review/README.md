@@ -1,0 +1,28 @@
+# 用分镜定位成片里的可疑片段
+
+从仓库根目录运行。需要 Python 3.9+ 和本机 PATH 中的 ffmpeg、ffprobe。工具只读取本地文件，审片页保留分镜文字和文件名，不嵌入视频。对外分享前先确认这部分内容可以公开。
+
+## 第一次跑通
+
+两段示例各 3 秒。可用自己的成片替换 cut.mp4。想先测试检测结果，可用下面的命令生成 6 秒、无音轨的测试素材，最后一秒是静止的黑场。
+
+```sh
+ffmpeg -n -v error -f lavfi -i "testsrc2=size=640x360:rate=24:duration=5" -vf "tpad=stop_duration=1:stop_mode=add:color=black" -c:v libx264 -pix_fmt yuv420p cut.mp4
+python tools/reviewcut.py cut.mp4 examples/review/A.txt examples/review/B.txt --aspect 16:9 --audio none --output review.html
+```
+
+用浏览器打开 review.html，选中刚才的成片，点击第二段第二镜的黑场时间。它应当定位到全片约第 5 秒。页面用输入顺序和分镜计划推算切点，无法识别实际剪辑偏移。可变帧率视频以平均帧率近似，精确到帧的审查请先使用恒定帧率素材。
+
+黑场阈值 0.1 秒，停帧和静音各 0.5 秒。只检查选中的视频轨和首条音轨。闪白、刻意停顿和留白等艺术判断需要人工复核。静音指信号较弱，不能据此判断是否有背景音乐。音轨策略 none 要求完全没有音轨。音轨策略 required 仅看是否存在音轨。
+
+## 分开使用
+
+```sh
+python tools/cutcheck.py cut.mp4 --seconds 6 --aspect 16:9 --scan
+python tools/shotmarkers.py examples/review/A.txt examples/review/B.txt --fps 24 --format ffmetadata
+python tools/continuity.py first.csv second.csv --json
+```
+
+- 规格或道具检查返回 0 表示通过，1 表示需要修正，2 表示输入或执行错误。审片页即便规格不符也会生成，不覆盖已有文件。黑场、停帧和静音只提示复核。
+- 分镜按段从 0 秒开始，一行一个时间段。输出取左闭右开帧区间。章节结果可作为 FFmpeg 的 ffmetadata 输入。
+- 道具检查的 CSV 表头和样例见 `python tools/continuity.py --help`。连续片段可重用镜号。变化列填「手」只重置左右手判断，仍会核对数量。独立场景另起一次命令。

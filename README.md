@@ -50,6 +50,8 @@
 
 ## 如何使用
 
+已有成片？[用原分镜定位黑场、停帧和静音，生成离线审片页](examples/review/README.md)。
+
 ### 方式一　直接发给 AI
 
 1. 从 GitHub 或本地克隆打开 [ShotSpeak.md](ShotSpeak.md)。

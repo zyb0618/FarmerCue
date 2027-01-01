@@ -1,0 +1,90 @@
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import cutcheck as cut
+
+
+def sample(**extra):
+    video = dict(codec_type="video", width=720, height=576, sample_aspect_ratio="64:45",
+                 avg_frame_rate="30000/1001", duration="45")
+    video.update(extra)
+    return {"streams": [{"codec_type": "video", "disposition": {"attached_pic": 1}}, video]}
+
+
+class Specifications(unittest.TestCase):
+    def test_rotation_and_anamorphic_pixels(self):
+        info = sample(side_data_list=[{"rotation": -90}])
+        self.assertEqual(cut.inspect(info, aspect="9:16")["errors"], [])
+        self.assertTrue(cut.inspect(info, aspect="16:9")["errors"])
+
+    def test_exact_one_frame_tolerance(self):
+        self.assertFalse(cut.inspect(sample(duration="45.033"), seconds=45)["errors"])
+        self.assertTrue(cut.inspect(sample(duration="45.034"), seconds=45)["errors"])
+
+    def test_duration_provenance(self):
+        info = sample(duration="N/A")
+        self.assertTrue(cut.inspect(info, seconds=45)["errors"])
+        info["format"] = {"duration": "45"}
+        self.assertEqual(cut.inspect(info, seconds=45)["duration_source"], "container")
+
+    def test_no_video_invalid_request_and_audio_policy(self):
+        with self.assertRaises(ValueError):
+            cut.inspect({"streams": sample()["streams"][:1]})
+        for value in ("0", "-1", "NaN", "1:0"):
+            with self.assertRaises(ValueError):
+                cut.inspect(sample(), aspect=value)
+        self.assertTrue(cut.inspect(sample(), audio="required")["errors"])
+        info = sample()
+        info["streams"].append({"codec_type": "audio"})
+        self.assertTrue(cut.inspect(info, audio="none")["errors"])
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+class LocalFile(unittest.TestCase):
+    def test_read_only_inspection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "成片 1.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "testsrc2=size=160x90:rate=24:duration=1", "-c:v", "mpeg4", str(path)],
+                           check=True, timeout=20)
+            before = path.read_bytes()
+            result = subprocess.run([sys.executable, cut.__file__, str(path), "--seconds", "1",
+                                     "--aspect", "16:9", "--audio", "none"],
+                                    capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["fps"], "24")
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_real_freeze_silence_and_black_are_review_cues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "黑场.mkv"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "color=black:size=160x90:rate=10:duration=1", "-f", "lavfi",
+                            "-i", "anullsrc=channel_layout=mono:sample_rate=8000:d=1",
+                            "-c:v", "ffv1", "-c:a", "pcm_s16le", str(path)], check=True, timeout=20)
+            run = subprocess.run([sys.executable, cut.__file__, str(path), "--scan"],
+                                 capture_output=True, timeout=20)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            cues = json.loads(run.stdout)["review"]
+            self.assertEqual({c["kind"] for c in cues}, {"black", "freeze", "silence"})
+            for c in cues:
+                self.assertEqual(c["start"], 0)
+                self.assertGreaterEqual(c["end"], 0.89)
+
+
+class FilterMessages(unittest.TestCase):
+    def test_overlapping_events_and_open_ends(self):
+        log = """title: silence_start: 99
+[freezedetect @ 0x0] lavfi.freezedetect.freeze_start: 1.25
+[silencedetect @ 0x1] silence_start: 1.5
+[blackdetect @ 0x2] black_start:2 black_end:2.5 black_duration:0.5
+[freezedetect @ 0x0] lavfi.freezedetect.freeze_end: 3
+"""
+        reports = cut.intervals(log, None)
+        self.assertEqual([r["end"] for r in reports], [3, None, 2.5])
+        self.assertEqual(cut.intervals(log, 4)[1]["end"], 4)
