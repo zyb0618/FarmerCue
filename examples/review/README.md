@@ -2,7 +2,9 @@
 
 从仓库根目录运行。需要 Python 3.9+ 和本机 PATH 中的 ffmpeg、ffprobe。工具只读取本地文件，审片页保留分镜文字和文件名，不嵌入视频。对外分享前先确认这部分内容可以公开。
 
-## 第一次跑通
+## Quick start · 第一次跑通
+
+From the repository root, run the two commands below with Python 3.9+ and FFmpeg (including ffprobe and libx264). Use a directory without an existing `cut.mp4` or `review.html`. Open `review.html` locally and select `cut.mp4`. In row **2.2**, click **黑场 5.00s** to seek to the black tail. No account or video upload is needed. The report includes script text and file names.
 
 两段示例各 3 秒。可用自己的成片替换 cut.mp4。想先测试检测结果，可用下面的命令生成 6 秒、无音轨的测试素材，最后一秒是静止的黑场。
 
@@ -12,6 +14,15 @@ python tools/reviewcut.py cut.mp4 examples/review/A.txt examples/review/B.txt --
 ```
 
 用浏览器打开 review.html，选中刚才的成片，点击第二段第二镜的黑场时间。它应当定位到全片约第 5 秒。页面用输入顺序和分镜计划推算切点，无法识别实际剪辑偏移。可变帧率视频以平均帧率近似，精确到帧的审查请先使用恒定帧率素材。
+
+### 结果对照 · Expected output
+
+| 片段与镜号 / Clip.shot | 起点 / Start | 待复核 / Review |
+| --- | ---: | --- |
+| 1.1 | 0.00 s | — |
+| 1.2 | 1.50 s | — |
+| 2.1 | 3.00 s | — |
+| 2.2 | 5.00 s | 黑场 / Black · 停帧 / Freeze |
 
 黑场阈值 0.1 秒，停帧和静音各 0.5 秒。只检查选中的视频轨和首条音轨。闪白、刻意停顿和留白等艺术判断需要人工复核。静音指信号较弱，不能据此判断是否有背景音乐。音轨策略 none 要求完全没有音轨。音轨策略 required 仅看是否存在音轨。
 

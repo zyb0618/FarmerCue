@@ -6,6 +6,8 @@
 
 [中文](README.md) · [Single-file edition](ShotSpeak.md) · [Individual skills](skills) · [Sources](docs/reference.md)
 
+[Find a freeze at 0:05 in a six-second clip](examples/review/README.md) · Offline shot review with Python and FFmpeg. No API key required.
+
 **v0.13.0** · [On-location sound by default and delivery checks for Chinese prompts](docs/delivery.md) · [Kling 4.5 storyboard-first workflow](docs/models.md) · [Directing lessons from three shorts](docs/directing.md) · [Short video and creator feedback](docs/audience.md) · [Positive phrasing](docs/positive.md) · [Personal Harness²](docs/harness.md) · [Story and staging checks](docs/logic.md) · [One frame, three styles](docs/exploration.md) · [Project handoff](docs/handoff.md) · [Templates](templates) · [Conversation checks](docs/field-test.md)
 
 ### Send one link to your AI
@@ -14,7 +16,7 @@
 Install and verify ShotSpeak in this project using https://github.com/zyb0618/FarmerCue/blob/main/INSTALL.md
 ~~~
 
-This repository is private. The agent needs its own authorized access. If it cannot open the link, point it to `INSTALL.md` at the root of your local clone. Keep tokens and keys out of chat.
+The repository is public. If your assistant cannot open the link, point it to `INSTALL.md` at the root of your local clone. Keep tokens and keys out of chat.
 
 A project agent with file access can install all nine skills and check their contents. A chat assistant can use the manual in the current conversation. [Installation instructions](INSTALL.md) · [Installer source](install.py)
 

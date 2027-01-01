@@ -12,6 +12,8 @@
 
 </div>
 
+[试试 6 秒审片示例](examples/review/README.md) · 找出第 5 秒的黑场和停帧，对照原分镜跳转复核。使用本地 Python 和 FFmpeg，无需 API 密钥。
+
 **v0.13.0**　[现场声默认与交付前检查](docs/delivery.md) ·　[可灵 4.5 分镜板首帧与两段接戏](docs/models.md) · [木兰、郭靖与登科的编导取舍](docs/directing.md) · [短视频传播与作者试评](docs/audience.md) · [正向改写](docs/positive.md) · [个人 Harness²](docs/harness.md) · [故事与空间核验](docs/logic.md) · [同一镜头，三种画法](docs/exploration.md) · [换对话继续拍](docs/handoff.md) · [项目模板](templates) · [访谈复测](docs/field-test.md)
 
 ### 第一次用镜译
@@ -22,7 +24,7 @@
 
 ### 一条链接交给 AI
 
-这是私有仓库。把下面这行发给能访问本仓库的 AI，它会按当前工具选择目录，安装九项技能并核对文件。只有对话能力时，AI 可以按同一入口读取手册，在本次对话中使用。
+本仓库已公开。把下面这行发给能访问本仓库的 AI，它会按当前工具选择目录，安装九项技能并核对文件。只有对话能力时，AI 可以按同一入口读取手册，在本次对话中使用。
 
 ~~~text
 请在当前项目安装并验证镜译 https://github.com/zyb0618/FarmerCue/blob/main/INSTALL.md
@@ -49,8 +51,6 @@
 这就是**导演翻译器**做的事。把“有点尴尬，又有点可爱”翻译成一只不知该往哪儿放的手。想试试另一种笑法？[给她加一个踩水的搭档 →](docs/handbook.md)
 
 ## 如何使用
-
-已有成片？[用原分镜定位黑场、停帧和静音，生成离线审片页](examples/review/README.md)。
 
 ### 方式一　直接发给 AI
 
