@@ -15,7 +15,7 @@ from pathlib import Path
 FIELDS = "镜号,人物,道具,手,数量,主动变化".split(",")
 
 
-def records(lines):
+def records(lines, *, shot_count=None):
     reader = csv.DictReader(lines, strict=True)
     seen = set()
     try:
@@ -25,6 +25,11 @@ def records(lines):
             if None in row or None in row.values():
                 raise ValueError(f"第{reader.line_num}行列数错误")
             shot, actor, prop, hand, count, reset = (row[k].strip() for k in FIELDS)
+            if shot_count is not None:
+                if not shot.isdecimal() or not 1 <= int(shot) <= shot_count:
+                    raise ValueError(f"第{reader.line_num}行镜号应为 1 至 {shot_count} 的整数")
+                # In a timed plan, 01 and 1 refer to the same shot.
+                shot = int(shot)
             key = (shot, actor, prop)
             if not all(key) or key in seen or reset not in ("", "是", "否", "手", "数量"):
                 raise ValueError(f"第{reader.line_num}行缺项、重复或变化标记错误")
@@ -42,11 +47,14 @@ def records(lines):
         raise ValueError("缺少分镜")
 
 
-def inspect_segment(lines, source, state):
+def inspect_segment(lines, source, state, *, shot_count=None):
     """Commit a segment only after all rows validate, so callers can safely retry."""
     pending = state.copy()
     changes = []
-    for shot, actor, prop, reset, values in records(lines):
+    rows = records(lines, shot_count=shot_count)
+    if shot_count is not None:
+        rows = sorted(rows, key=lambda row: row[0])
+    for shot, actor, prop, reset, values in rows:
         for field, value in values.items():
             item = (actor, prop, field)
             if reset in ("是", field):

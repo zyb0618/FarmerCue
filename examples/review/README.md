@@ -26,6 +26,18 @@ python tools/reviewcut.py cut.mp4 examples/review/A.txt examples/review/B.txt --
 
 黑场阈值 0.1 秒，停帧和静音各 0.5 秒。只检查选中的视频轨和首条音轨。闪白、刻意停顿和留白等艺术判断需要人工复核。静音指信号较弱，不能据此判断是否有背景音乐。音轨策略 none 要求完全没有音轨。音轨策略 required 仅看是否存在音轨。
 
+## 对照前后两镜的道具
+
+示例故意把第二段的缆绳记成左手。沿用上面的测试片，运行
+
+```sh
+python tools/reviewcut.py cut.mp4 examples/review/A.txt examples/review/B.txt --ledger examples/review/A.csv --ledger examples/review/B.csv --output props.html
+```
+
+打开 `props.html`，选入视频。在第 2.1 镜点击 **1.2 尾帧** 与 **2.1 首帧**，对照第 3 秒切点两侧。提示来自 CSV，测试片只演示定位，实际画面要自己看。把 B.csv 的「左」改为「右」，或在已安排换手时把主动变化填为「手」，用新文件名重跑，提示就会消失。
+
+每段脚本按顺序配一份 `--ledger`。镜号按段从 1 开始，可写 01，可跳过没有记录的镜头。工具按镜号排序，分别追溯手和数量上次有记录的镜头。变化只提示复核，不改变审片命令的退出码。分享页面前也要检查人物和道具信息。
+
 ## 分开使用
 
 ```sh
