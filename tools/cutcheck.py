@@ -80,7 +80,7 @@ def inspect(info, *, seconds=None, aspect=None, audio="any"):
         errors.append("包含音轨")
     return dict(duration=float(duration) if duration else None, duration_source=source,
                 aspect=str(display), rotation=angle, fps=str(fps) if fps else None,
-                audio_tracks=audio_count, errors=errors)
+                time_base=video.get("time_base"), audio_tracks=audio_count, errors=errors)
 
 
 def intervals(log, duration):
