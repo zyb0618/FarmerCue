@@ -91,6 +91,23 @@ class LocalFile(unittest.TestCase):
                     self.assertAlmostEqual(black[0][0], first / 24, places=5)
                     self.assertAlmostEqual(black[0][1], (last + 1) / 24, places=5)
 
+    def test_black_threshold_with_one_tick_per_frame(self):
+        # The three-frame interval is exactly 0.10 s at 30 fps. The two-frame
+        # tail is always shorter, even when 0.10 s falls between Y4M ticks.
+        for fps in (24, 25, 30):
+            with self.subTest(fps=fps), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "coarse.y4m"
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                                f"testsrc2=size=96x54:rate={fps}:d=1,"
+                                f"drawbox=color=black:t=fill:enable='between(n,3,5)+gte(n,{fps - 2})'",
+                                str(path)], check=True, timeout=20)
+                info = cut.probe(path)
+                cues = cut.scan(path, info, cut.inspect(info))
+                black = [(c["start"], c["end"]) for c in cues if c["kind"] == "black"]
+                self.assertEqual(len(black), 1, black)
+                self.assertAlmostEqual(black[0][0], 3 / fps, places=5)
+                self.assertAlmostEqual(black[0][1], 6 / fps, places=5)
+
     def test_real_freeze_silence_and_black_are_review_cues(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "黑场.mkv"

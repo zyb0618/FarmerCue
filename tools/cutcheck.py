@@ -127,10 +127,12 @@ def scan(path, info, report):
     video = video_stream(info)
     # At EOF blackdetect otherwise stops at the last frame's start. Feed it
     # one white frame after freeze detection to close the interval at the cut.
+    # Give blackdetect microsecond ticks so 0.10 s cannot truncate to two
+    # frames on a coarse time base such as 1/24 or 1/25.
     command = ["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-v", "info",
                "-xerror", "-protocol_whitelist", "file", "-i", str(path.resolve()),
                "-map", f"0:{video['index']}", "-vf",
-               "freezedetect=n=-50dB:d=0.50,tpad=stop=1:color=white,blackdetect=d=0.10"]
+               "freezedetect=n=-50dB:d=0.50,tpad=stop=1:color=white,settb=AVTB,blackdetect=d=0.10"]
     if report["audio_tracks"]:
         audio = next(s for s in info["streams"] if s.get("codec_type") == "audio")
         filters = ["silencedetect=n=-50dB:d=0.5"]
