@@ -1,6 +1,7 @@
 """本地成片规格核验。例：python tools/cutcheck.py final.mp4 --seconds 45 --aspect 16:9 --audio required"""
 import argparse
 import json
+import re
 import subprocess
 import sys
 from fractions import Fraction
@@ -94,7 +95,6 @@ def inspect(info, *, seconds=None, aspect=None, audio="any"):
 
 def intervals(log, duration):
     """Extract only filter messages. Keep an unfinished freeze visible at EOF."""
-    import re
     number = r"(-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)"
     events, opened = [], {}
 
@@ -122,6 +122,28 @@ def intervals(log, duration):
     return sorted(events, key=lambda item: (item["start"], item["kind"]))
 
 
+def pad_timing(video, container):
+    """Correct a one-tick early tpad frame on a millisecond Matroska track."""
+    if ("matroska" not in container.get("format_name", "").split(",")
+            or container.get("start_time") != "0.000000" or video.get("start_pts") != 0
+            or video.get("time_base") != "1/1000"):
+        return ""
+    # Use only the selected track. Audio may outlast the picture.
+    tag = video.get("tags", {}).get("DURATION", "")
+    match = re.fullmatch(r"(\d{2,6}):([0-5]\d):([0-5]\d)\.(\d{3})0*", tag)
+    rate = positive(video.get("avg_frame_rate"))
+    if not match or not rate or rate != positive(video.get("r_frame_rate")):
+        return ""
+    hours, minutes, seconds, millis = map(int, match.groups())
+    end = ((hours * 60 + minutes) * 60 + seconds) * 1000 + millis
+    frames = round(end * rate / 1000)
+    if not frames or abs(frames * 1000 / rate - end) > Fraction(1, 2):
+        return ""
+    # N starts at zero. Match both the expected padding index and timestamp
+    # before switching to microseconds. Leave other frame times untouched.
+    return f"setpts='PTS+eq(N,{frames})*eq(PTS,{end - 1})',"
+
+
 def scan(path, info, report):
     """Analyze the selected picture track and the first audio track in one pass."""
     video = video_stream(info)
@@ -132,7 +154,8 @@ def scan(path, info, report):
     command = ["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-v", "info",
                "-xerror", "-protocol_whitelist", "file", "-i", str(path.resolve()),
                "-map", f"0:{video['index']}", "-vf",
-               "freezedetect=n=-50dB:d=0.50,tpad=stop=1:color=white,settb=AVTB,blackdetect=d=0.10"]
+               "freezedetect=n=-50dB:d=0.50,tpad=stop=1:color=white,"
+               f"{pad_timing(video, info.get('format', {}))}settb=AVTB,blackdetect=d=0.10"]
     if report["audio_tracks"]:
         audio = next(s for s in info["streams"] if s.get("codec_type") == "audio")
         filters = ["silencedetect=n=-50dB:d=0.5"]

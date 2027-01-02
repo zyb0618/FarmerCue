@@ -46,6 +46,16 @@ class Specifications(unittest.TestCase):
         info["format"] = {"duration": "45"}
         self.assertEqual(cut.inspect(info, seconds=45)["duration_source"], "container")
 
+    def test_pad_timing_requires_consistent_track_metadata(self):
+        container = dict(format_name="matroska,webm", start_time="0.000000", duration="1.0")
+        video = dict(time_base="1/1000", start_pts=0, avg_frame_rate="60", r_frame_rate="60",
+                     tags={"DURATION": "00:00:01.000000000"})
+        for fields in [dict(tags={}), dict(tags={"DURATION": "00:00:00.993000000"}),
+                       dict(tags={"DURATION": "bad"}), dict(start_pts=3),
+                       dict(avg_frame_rate="30"), dict(time_base="1/60")]:
+            with self.subTest(fields=fields):
+                self.assertEqual(cut.pad_timing({**video, **fields}, container), "")
+
     def test_no_video_invalid_request_and_audio_policy(self):
         with self.assertRaises(ValueError):
             cut.inspect({"streams": sample()["streams"][:1]})
@@ -90,6 +100,27 @@ class LocalFile(unittest.TestCase):
                 if detected:
                     self.assertAlmostEqual(black[0][0], first / 24, places=5)
                     self.assertAlmostEqual(black[0][1], (last + 1) / 24, places=5)
+
+    def test_black_tail_at_millisecond_track_boundary(self):
+        # These MKV tracks have a 16 ms final packet. The video ends a tick
+        # after that packet, and the audio continues past the picture.
+        for rate, end in [("60", 1.0), ("60000/1001", 1.001)]:
+            for count in (5, 6):
+                with self.subTest(rate=rate, count=count), tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "tail.mkv"
+                    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                                    f"testsrc2=size=96x54:rate={rate},trim=end_frame=60,"
+                                    f"drawbox=color=black:t=fill:enable='gte(n,{60 - count})'",
+                                    "-f", "lavfi", "-i", "anullsrc=r=8000:cl=mono:d=1.5",
+                                    "-c:v", "ffv1", "-c:a", "pcm_s16le", str(path)],
+                                   check=True, timeout=20)
+                    info = cut.probe(path)
+                    cues = cut.scan(path, info, cut.inspect(info))
+                    black = [c for c in cues if c["kind"] == "black"]
+                    self.assertEqual(len(black), int(count == 6))
+                    if black:
+                        self.assertAlmostEqual(black[0]["start"], end - 0.1)
+                        self.assertAlmostEqual(black[0]["end"], end)
 
     def test_black_threshold_with_one_tick_per_frame(self):
         # The three-frame interval is exactly 0.10 s at 30 fps. The two-frame
