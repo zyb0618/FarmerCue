@@ -9,6 +9,14 @@ from pathlib import Path
 from tools import reviewcut as review
 
 
+def make_middle_black(movie, codec):
+    # Only frames [14, 19) are black.
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "testsrc2=size=160x90:rate=24:d=1,"
+                    "drawbox=color=black:t=fill:enable='between(n,14,18)'",
+                    "-c:v", codec, str(movie)], check=True, timeout=20)
+
+
 class Review(unittest.TestCase):
     def test_half_open_boundary(self):
         cue = {"start": 1, "end": 2}
@@ -20,11 +28,7 @@ class Review(unittest.TestCase):
     def test_black_frames_at_both_cuts_only_flag_middle_shot(self):
         with tempfile.TemporaryDirectory() as folder:
             movie = Path(folder) / "cut.mp4"
-            # Frames [14, 19) are black. FFmpeg logs 0.583333 and 0.791667.
-            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
-                            "testsrc2=size=160x90:rate=24:d=1,"
-                            "drawbox=color=black:t=fill:enable='between(n,14,18)'",
-                            "-c:v", "mpeg4", str(movie)], check=True, timeout=20)
+            make_middle_black(movie, "mpeg4")
             info = review.cutcheck.probe(movie)
             report = review.cutcheck.inspect(info)
             report["review"] = review.cutcheck.scan(movie, info, report)
@@ -46,6 +50,37 @@ class Review(unittest.TestCase):
         self.assertEqual(page.count(">黑场 "), 2)
         self.assertEqual(report["review"][0]["start"], 0.583333)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_millisecond_video_clock_at_both_cuts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            movie, script, output = root / "cut.mkv", root / "shots.txt", root / "review.html"
+            script.write_text("0-0.58秒 前\n0.58-0.79秒 中\n0.79-1秒 后", encoding="utf-8")
+            # Matroska stores frames 14 and 19 at 583 and 792 milliseconds.
+            make_middle_black(movie, "ffv1")
+            subprocess.run([sys.executable, review.__file__, movie, script, "--output", output],
+                           capture_output=True, check=True, timeout=20)
+            page = output.read_text(encoding="utf-8")
+            rows = page.split("<tbody>")[1].split("</tbody>")[0].split("<tr>")[1:]
+            self.assertEqual(["黑场" in row for row in rows], [False, True, False])
+            self.assertIn('data-t="0.604167">黑场 0.58s', rows[1])
+            self.assertIn('data-t="0.812500">0.79s', rows[2])
+
+    def test_millisecond_alignment_respects_clock_and_audio(self):
+        plan = review.shotmarkers.timeline([("A", "0-0.58秒 前\n0.58-0.79秒 中\n0.79-1秒 后")], 24)
+        report = dict(review=[dict(kind="freeze", start=0.583, end=0.792),
+                              dict(kind="black", start=0.582, end=0.793),
+                              dict(kind="silence", start=0.5, end=0.792)],
+                      duration=1, errors=[], aspect="16/9", time_base="1/1000")
+        page = review.render("cut.webm", plan, report)
+        self.assertEqual(page.count(">停帧 "), 1)
+        self.assertEqual(page.count(">黑场 "), 3)
+        self.assertEqual(page.count(">静音 "), 3)
+        self.assertIn('data-t="0.500000">静音 0.50s', page)
+        self.assertIn('data-t="0.582000">黑场 0.58s', page)
+        report["time_base"] = "1/90000"
+        self.assertEqual(review.render("cut.mp4", plan, report).count(">停帧 "), 3)
+
     def test_fractional_rate_only_restores_matching_frame_times(self):
         rate = Fraction(30000, 1001)
         cue = dict(kind="freeze", start=0.0333667, end=None)
@@ -54,6 +89,15 @@ class Review(unittest.TestCase):
         self.assertIsNone(aligned["end"])
         off_grid = dict(kind="black", start=0.033367, end=0.12)
         self.assertEqual(review.align_video_cue(off_grid, rate), off_grid)
+
+    def test_clock_distinguishes_neighboring_ticks_at_fractional_rate(self):
+        rate, tick = Fraction(24000, 1001), Fraction(1, 90000)
+        # Frame 27 is at tick 101351.25. The *next* tick prints the same
+        # six significant digits as the nominal frame time, not the stored PTS.
+        cue = dict(kind="freeze", start=1.12612, end=1.12613)
+        aligned = review.align_video_cue(cue, rate, tick)
+        self.assertEqual(aligned["start"], float(27 / rate))
+        self.assertEqual(aligned["end"], cue["end"])
 
     def test_cross_cut_and_script_escaping(self):
         plan = review.shotmarkers.timeline([("甲&乙", "0-1秒 </td><script>BAD\n1-2秒 切")], 24)

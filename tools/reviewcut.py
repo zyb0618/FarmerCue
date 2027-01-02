@@ -22,21 +22,30 @@ def overlaps(cue, start, end):
     return (cue["start"] < end and (cue["end"] is None or cue["end"] > start))
 
 
-def align_video_cue(cue, rate):
-    """Undo FFmpeg's six-significant-digit rounding only at matching frame times."""
+def align_video_cue(cue, rate, time_base=None):
+    """Match the timestamp after container tick rounding and FFmpeg log formatting."""
     if cue["kind"] not in ("black", "freeze"):
         return cue
 
     def align(seconds):
         if seconds is None:
             return None
-        frame_time = float(round(seconds * rate) / rate)
-        return frame_time if float(f"{frame_time:.6g}") == seconds else seconds
+        frame_time = round(seconds * rate) / rate
+        stored = frame_time
+        if time_base and time_base < 1 / rate:
+            # WebM and Matroska often store timestamps in whole milliseconds.
+            ticks = int(frame_time / time_base + Fraction(1, 2))
+            stored = ticks * time_base
+        logged = float(format(float(stored), ".6g"))
+        return float(frame_time) if logged == seconds else seconds
 
     return dict(cue, start=align(cue["start"]), end=align(cue["end"]))
 
 
-def jump(seconds, label):
+def jump(seconds, label, rate=None):
+    # A browser seeking to the nominal cut can still show the preceding frame.
+    if rate and seconds and seconds == float(round(seconds * rate) / rate):
+        seconds += 0.5 / float(rate)
     return f'<button disabled data-t="{seconds:.6f}">{escape(label)}</button>'
 
 
@@ -77,7 +86,14 @@ def prop_links(plan, changes, rate):
 def render(name, plan, report, changes=None):
     rate = Fraction(plan["fps"])
     rows = []
-    cues = [align_video_cue(cue, rate) for cue in report["review"]]
+    time_base = cutcheck.positive(report.get("time_base"))
+    cues = [align_video_cue(cue, rate, time_base) for cue in report["review"]]
+
+    def cue_link(cue, start, after=False):
+        at = max(start, cue["start"])
+        label = KINDS[cue["kind"]] + (" · 分镜之后" if after else f" {at:.2f}s")
+        return jump(at, label, None if cue["kind"] == "silence" else rate)
+
     props = prop_links(plan, changes, rate) if changes else {}
     summary = ""
     if changes is not None:
@@ -85,15 +101,14 @@ def render(name, plan, report, changes=None):
         summary = f"<p>道具记录有 {len(changes)} 项变化。{hint}</p>"
     for mark in plan["markers"]:
         start, end = float(mark["start"] / rate), float(mark["end"] / rate)
-        labels = [jump(max(start, c["start"]), f'{KINDS[c["kind"]]} {max(start, c["start"]):.2f}s')
-                  for c in cues if overlaps(c, start, end)]
+        labels = [cue_link(c, start) for c in cues if overlaps(c, start, end)]
         labels.extend(props.get((mark["clip"], mark["shot"]), []))
         review_cell = " ".join(labels) or '<span class="empty">—</span>'
         rows.append(f'<tr><td>{mark["clip"]}.{mark["shot"]} · {escape(mark["source"])}</td>'
-                    f'<td>{jump(start, f"{start:.2f}s")}</td>'
+                    f'<td>{jump(start, f"{start:.2f}s", rate)}</td>'
                     f'<td>{escape(mark["title"])}</td><td>{review_cell}</td></tr>')
     end = float(plan["frames"] / rate)
-    extras = [jump(max(end, c["start"]), KINDS[c["kind"]] + " · 分镜之后")
+    extras = [cue_link(c, end, after=True)
               for c in cues if c["start"] >= end or (c["end"] is not None and c["end"] > end)]
     errors = " · ".join(map(escape, report["errors"])) or "规格检查通过"
     duration = report["duration"]
