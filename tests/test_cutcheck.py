@@ -26,7 +26,21 @@ class Specifications(unittest.TestCase):
         self.assertFalse(cut.inspect(sample(duration="45.033"), seconds=45)["errors"])
         self.assertTrue(cut.inspect(sample(duration="45.034"), seconds=45)["errors"])
 
+    def test_one_frame_boundary_uses_track_ticks(self):
+        # MP4 at 24 fps, with ffprobe's decimal durations rounded outwards.
+        for ticks, seconds in [(11776, "0.958333"), (12800, "1.041667")]:
+            with self.subTest(ticks=ticks):
+                info = sample(avg_frame_rate="24", time_base="1/12288",
+                              duration_ts=ticks, duration=seconds)
+                self.assertEqual(cut.inspect(info, seconds=1)["errors"], [])
+                # A single extra tick really is outside the tolerance.
+                info["streams"][1]["duration_ts"] += 1 if ticks > 12288 else -1
+                self.assertTrue(cut.inspect(info, seconds=1)["errors"])
+
     def test_duration_provenance(self):
+        for fields in (dict(duration_ts=90, time_base="0/0"),
+                       dict(duration_ts="N/A", time_base="1/24")):
+            self.assertEqual(cut.inspect(sample(**fields))["duration"], 45)
         info = sample(duration="N/A")
         self.assertTrue(cut.inspect(info, seconds=45)["errors"])
         info["format"] = {"duration": "45"}

@@ -25,6 +25,25 @@ class Review(unittest.TestCase):
         self.assertFalse(review.overlaps(cue, 2, 3))
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_aac_padding_does_not_extend_silence(self):
+        plan = review.shotmarkers.timeline([("A", "0-1秒 渡船靠岸")], 24)
+        # Just under the silence threshold, exactly one shot, and a genuine tail.
+        for length, expected in [(0.499, []), (1, [1]), (2, [2])]:
+            with self.subTest(length=length), tempfile.TemporaryDirectory() as folder:
+                movie = Path(folder) / "cut.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                                "testsrc2=size=160x90:rate=24:d=1", "-f", "lavfi", "-i",
+                                f"anullsrc=channel_layout=mono:sample_rate=48000:d={length}",
+                                "-c:v", "mpeg4", "-c:a", "aac", str(movie)], check=True, timeout=20)
+                info = review.cutcheck.probe(movie)
+                report = review.cutcheck.inspect(info)
+                report["review"] = review.cutcheck.scan(movie, info, report)
+                silence = [cue["end"] for cue in report["review"] if cue["kind"] == "silence"]
+                self.assertEqual(silence, expected)
+                page = review.render(movie.name, plan, report)
+                self.assertEqual("静音 · 分镜之后" in page, length > 1)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
     def test_black_frames_at_both_cuts_only_flag_middle_shot(self):
         with tempfile.TemporaryDirectory() as folder:
             movie = Path(folder) / "cut.mp4"
