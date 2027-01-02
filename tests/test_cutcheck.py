@@ -74,6 +74,23 @@ class LocalFile(unittest.TestCase):
             self.assertEqual(json.loads(result.stdout)["fps"], "24")
             self.assertEqual(path.read_bytes(), before)
 
+    def test_black_tail_includes_the_last_frame_only_when_black(self):
+        # At 24 fps, three black frames meet the 0.10 s threshold, two do not.
+        for first, last, detected in [(21, 23, True), (22, 23, False), (20, 22, True)]:
+            with self.subTest(first=first, last=last), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "tail.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                                "testsrc2=size=160x90:rate=24:d=1,"
+                                f"drawbox=color=black:t=fill:enable='between(n,{first},{last})'",
+                                "-c:v", "mpeg4", str(path)], check=True, timeout=20)
+                info = cut.probe(path)
+                cues = cut.scan(path, info, cut.inspect(info))
+                black = [(c["start"], c["end"]) for c in cues if c["kind"] == "black"]
+                self.assertEqual(len(black), int(detected))
+                if detected:
+                    self.assertAlmostEqual(black[0][0], first / 24, places=5)
+                    self.assertAlmostEqual(black[0][1], (last + 1) / 24, places=5)
+
     def test_real_freeze_silence_and_black_are_review_cues(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "黑场.mkv"
