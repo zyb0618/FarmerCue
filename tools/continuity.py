@@ -4,7 +4,8 @@ UTF-8 CSV 示例，数量和手可留空，主动变化可填 手、数量 或 �
 01,秦明,狼牙棒,右,1,
 02,秦明,狼牙棒,左,2,手
 03,秦明,狼牙棒,右,1,是
-按文件顺序接戏，每段镜号可从 01 重新开始。退出码 0 正常，1 发现变化，2 输入错误。
+按文件顺序接戏，每段镜号可从 01 重新开始。全为数字的镜号按数值排序，含文字时按行序。
+退出码 0 正常，1 发现变化，2 输入错误。
 """
 import argparse
 import csv
@@ -25,13 +26,14 @@ def records(lines, *, shot_count=None):
             if None in row or None in row.values():
                 raise ValueError(f"第{reader.line_num}行列数错误")
             shot, actor, prop, hand, count, reset = (row[k].strip() for k in FIELDS)
+            # A spreadsheet can export the same shot as either 01 or 1.
+            number = int(shot) if shot.isdecimal() else None
             if shot_count is not None:
-                if not shot.isdecimal() or not 1 <= int(shot) <= shot_count:
+                if number is None or not 1 <= number <= shot_count:
                     raise ValueError(f"第{reader.line_num}行镜号应为 1 至 {shot_count} 的整数")
-                # In a timed plan, 01 and 1 refer to the same shot.
-                shot = int(shot)
-            key = (shot, actor, prop)
-            if not all(key) or key in seen or reset not in ("", "是", "否", "手", "数量"):
+                shot = number
+            key = (number if number is not None else shot, actor, prop)
+            if not all((shot, actor, prop)) or key in seen or reset not in ("", "是", "否", "手", "数量"):
                 raise ValueError(f"第{reader.line_num}行缺项、重复或变化标记错误")
             seen.add(key)
             if count and not count.isdecimal():
@@ -51,9 +53,10 @@ def inspect_segment(lines, source, state, *, shot_count=None):
     """Commit a segment only after all rows validate, so callers can safely retry."""
     pending = state.copy()
     changes = []
-    rows = records(lines, shot_count=shot_count)
-    if shot_count is not None:
-        rows = sorted(rows, key=lambda row: row[0])
+    rows = list(records(lines, shot_count=shot_count))
+    # Keep original labels in CLI output and preserve file order for named shots.
+    if shot_count is not None or all(row[0].isdecimal() for row in rows):
+        rows.sort(key=lambda row: int(row[0]))
     for shot, actor, prop, reset, values in rows:
         for field, value in values.items():
             item = (actor, prop, field)

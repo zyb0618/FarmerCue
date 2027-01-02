@@ -1,6 +1,18 @@
 # 用分镜定位成片里的可疑片段
 
-从仓库根目录运行。需要 Python 3.9+ 和本机 PATH 中的 ffmpeg、ffprobe。工具只读取本地文件，审片页保留分镜文字和文件名，不嵌入视频。对外分享前先确认这部分内容可以公开。
+从仓库根目录运行。道具检查只需 Python 3.9+，视频审片还需本机 PATH 中的 ffmpeg、ffprobe。工具只读取本地文件，审片页保留分镜文字和文件名，不嵌入视频。对外分享前先确认这部分内容可以公开。
+
+## 先试一盏灯 · Try the prop check without FFmpeg
+
+渡客在第 02 镜把灯笼交到左手，第 03 镜却又提在右手。[示例表格](lantern.csv)故意打乱了行序。
+
+```sh
+python tools/continuity.py examples/review/lantern.csv
+```
+
+应看到 `镜02→03 渡客 灯笼 手 左→右`，退出码为 1。把第 03 镜的「右」改成「左」再跑，结果应为「未发现变化」，退出码为 0。
+
+Run the command with Python 3.9+ from the repository root. The lantern moves to the left hand in shot 02 as planned. The switch back to the right in shot 03 is flagged (exit 1). Change `右` to `左` in the row marked `03` and rerun for a clean result (exit 0).
 
 ## Quick start · 第一次跑通
 
@@ -43,9 +55,10 @@ python tools/reviewcut.py cut.mp4 examples/review/A.txt examples/review/B.txt --
 ```sh
 python tools/cutcheck.py cut.mp4 --seconds 6 --aspect 16:9 --scan
 python tools/shotmarkers.py examples/review/A.txt examples/review/B.txt --fps 24 --format ffmetadata
-python tools/continuity.py first.csv second.csv --json
+python tools/continuity.py examples/review/A.csv examples/review/B.csv --json
 ```
 
 - 规格或道具检查返回 0 表示通过，1 表示需要修正，2 表示输入或执行错误。审片页即便规格不符也会生成，不覆盖已有文件。黑场、停帧和静音只提示复核。
 - 分镜按段从 0 秒开始，一行一个时间段。输出取左闭右开帧区间。章节结果可作为 FFmpeg 的 ffmetadata 输入。
 - 道具检查的 CSV 表头和样例见 `python tools/continuity.py --help`。连续片段可重用镜号。变化列填「手」只重置左右手判断，仍会核对数量。独立场景另起一次命令。
+- 单独检查 CSV 时，每个文件的镜号全为数字就按数值排序，含文字则保留行序。同一人物的同一道具不能在同一镜重复登记，`01` 和 `1` 视为同一镜。
