@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from itertools import permutations
 from pathlib import Path
 
 from tools import continuity as c
@@ -14,6 +15,32 @@ def ledger(*rows):
 
 
 class LedgerTests(unittest.TestCase):
+    def test_planned_switch_in_reordered_spreadsheet(self):
+        sample = Path(__file__).resolve().parents[1] / "examples/review/lantern.csv"
+        header, *rows = sample.read_text(encoding="utf-8-sig").splitlines()
+        for order in permutations(rows):
+            with self.subTest(order=order):
+                self.assertEqual(c.check([header, *order]), ["镜02→03 渡客 灯笼 手 左→右"])
+
+    def test_numeric_order_preserves_labels_and_final_state_across_files(self):
+        state = {}
+        issues = c.inspect_segment(ledger("10,甲,刀,左,1,", "2,甲,刀,右,1,"), "A", state)
+        self.assertEqual([c.describe(x) for x in issues], ["镜2→10 甲 刀 手 右→左"])
+        change, = c.inspect_segment(ledger("01,甲,刀,右,1,"), "B", state)
+        self.assertEqual(c.describe(change, True), "镜A 10→B 01 甲 刀 手 左→右")
+
+    def test_numeric_alias_collision_rejects_segment(self):
+        state = {}
+        c.inspect_segment(ledger("01,甲,刀,右,1,"), "A", state)
+        before = state.copy()
+        with self.assertRaisesRegex(ValueError, "重复"):
+            c.inspect_segment(ledger("01,甲,刀,左,1,手", "1,甲,刀,右,1,"), "B", state)
+        self.assertEqual(state, before)
+
+    def test_freeform_shot_labels_keep_input_order(self):
+        self.assertEqual(c.check(ledger("10,甲,刀,右,1,", "A,甲,刀,左,1,", "2,甲,刀,右,1,")),
+                         ["镜10→A 甲 刀 手 右→左", "镜A→2 甲 刀 手 左→右"])
+
     def test_unclosed_quote_does_not_swallow_a_reset(self):
         with self.assertRaisesRegex(ValueError, "CSV"):
             c.check(ledger('1,甲,刀,右,1,"是'))
