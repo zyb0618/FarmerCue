@@ -108,7 +108,7 @@ def inspect(text, seconds=None, grids=None, *, short=False, silent=False,
         if not re.search(r"[\u4e00-\u9fffA-Za-z]", GRID.sub("", action).replace("续", "")):
             errors.append(f"第{i+1}拍缺少动作")
         if grids is not None:
-            cells = [int(x) for x in GRID.findall(action)]
+            cells = [int(x) for x in GRID.findall(voice_copy(action))]
             if not cells:
                 errors.append(f"第{i+1}拍缺格号")
             for cell in cells:

@@ -64,6 +64,19 @@ class Delivery(unittest.TestCase):
             with self.subTest(old=old, new=new):
                 self.check(SAMPLE.replace(old, new), opts=["--seconds", "4", "--grids", "2"], ok=False)
 
+    def test_spoken_grid_numbers_are_not_storyboard_directions(self):
+        line = "不要关门，音乐课结束了吗？"
+        for quote in ("“请看第2格。”", "「请看第2格。」"):
+            with self.subTest(quote=quote):
+                skipped = SAMPLE.replace("第2格", "第3格").replace(f"“{line}”", quote)
+                report = self.check(skipped, opts=["--seconds", "4", "--grids", "3"], ok=False)
+                self.assertIn("实读 [1, 3]", report)
+        self.check(SAMPLE.replace(line, "请看第7格。"), opts=["--seconds", "4", "--grids", "2"])
+        self.check(SAMPLE.replace("第2格", "「第2格」"), opts=["--seconds", "4", "--grids", "2"])
+        missing = SAMPLE.replace("第1格", "").replace(line, "请看第1格。")
+        report = self.check(missing, opts=["--seconds", "4", "--grids", "2"], ok=False)
+        self.assertIn("第1拍缺格号", report)
+
     def test_sound_scope(self):
         self.check(SAMPLE + "画内声源：桌上八音盒的发条响。")
         self.check(SAMPLE + "背景音乐进入。", opts=["--allow-music"])
