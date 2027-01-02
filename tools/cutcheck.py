@@ -37,6 +37,15 @@ def video_stream(info):
     return next((s for s in videos if s.get("disposition", {}).get("default")), videos[0])
 
 
+def stream_duration(stream):
+    # ffprobe's rounded seconds can push an exact one-frame difference over the limit.
+    ticks = positive(stream.get("duration_ts"))
+    base = positive(stream.get("time_base"))
+    if ticks and base:
+        return ticks * base
+    return positive(stream.get("duration"))
+
+
 def inspect(info, *, seconds=None, aspect=None, audio="any"):
     video = video_stream(info)
     width, height = video.get("width"), video.get("height")
@@ -53,7 +62,7 @@ def inspect(info, *, seconds=None, aspect=None, audio="any"):
     if angle in (90, 270):
         display = 1 / display
     fps = positive(video.get("avg_frame_rate")) or positive(video.get("r_frame_rate"))
-    duration = positive(video.get("duration"))
+    duration = stream_duration(video)
     source = "video"
     if duration is None:
         duration = positive(info.get("format", {}).get("duration"))
@@ -121,7 +130,14 @@ def scan(path, info, report):
                "-map", f"0:{video['index']}", "-vf",
                "blackdetect=d=0.10,freezedetect=n=-50dB:d=0.50"]
     if report["audio_tracks"]:
-        command.extend(["-map", "0:a:0", "-af", "silencedetect=n=-50dB:d=0.5"])
+        audio = next(s for s in info["streams"] if s.get("codec_type") == "audio")
+        filters = ["silencedetect=n=-50dB:d=0.5"]
+        # A decoded AAC packet can extend past the track's last playable sample.
+        # Trim to the audio's own length so real audio after the video is kept.
+        length = stream_duration(audio)
+        if audio.get("codec_name") == "aac" and length:
+            filters.insert(0, f"atrim=duration={float(length):.9f}")
+        command.extend(["-map", "0:a:0", "-af", ",".join(filters)])
     result = subprocess.run(command + ["-f", "null", "-"], stdout=subprocess.DEVNULL,
                             stderr=subprocess.PIPE, encoding="utf-8", errors="replace", timeout=300)
     if result.returncode:
